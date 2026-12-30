@@ -7,8 +7,8 @@
   "scope": "/admin.html", "handle_links": "not-preferred", "capture_links": "none",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#5b1220",
-  "theme_color": "#5b1220",
+  "background_color": "#741634",
+  "theme_color": "#741634",
   "lang": "en-GB",
   "categories": ["business", "productivity"],
   "icons": [

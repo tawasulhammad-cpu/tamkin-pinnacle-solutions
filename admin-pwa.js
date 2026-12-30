@@ -49,7 +49,7 @@
     el.id = 'tamkin-pwa-bar';
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', 'Install TAMKIN Admin app and enable alerts');
-    el.style.cssText = 'position:relative;width:auto;max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;z-index:1;max-width:860px;margin:16px auto;background:#5b1220;border:1px solid #c9a45c;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:stretch;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;color:#eef2f8';
+    el.style.cssText = 'position:relative;width:auto;max-height:calc(100dvh - 24px);overflow-y:auto;box-sizing:border-box;z-index:1;max-width:860px;margin:16px auto;background:#741634;border:1px solid #c9a45c;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:stretch;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.55);font-family:Inter,system-ui,sans-serif;color:#eef2f8';
     el.innerHTML =
       '<div style="display:flex;gap:12px;align-items:flex-start;min-width:0"><img src="/assets/favicon.png" alt="" width="44" height="44" style="border-radius:10px;flex:0 0 auto">' +
       '<div style="flex:1 1 auto;min-width:0;padding-right:34px"><div style="font-weight:700;font-size:16px;line-height:1.3">TAMKIN Admin app</div>' +
