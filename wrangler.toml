@@ -1,0 +1,32 @@
+name = "tamkin-registration"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+routes = [
+  { pattern = "tamkinpinnacle.online/member*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/login", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/me", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/register", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/logout", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/admin/*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/push/*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/member*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/login", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/me", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/register", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/logout", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/admin/*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "www.tamkinpinnacle.online/push/*", zone_name = "tamkinpinnacle.online" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tamkin-registration"
+database_id = "0fa43b65-7a98-4f98-8dba-96807a8bca72"
+
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "5d8be3225db44b7c867e269e2210b9eb"
+
+[observability]
+enabled = true

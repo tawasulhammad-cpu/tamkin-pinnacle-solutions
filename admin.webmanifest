@@ -1,0 +1,27 @@
+{
+  "name": "TAMKIN Founder Dashboard",
+  "short_name": "TAMKIN Admin",
+  "description": "Approve new TAMKIN registrations from your phone or desktop.",
+  "id": "/admin.html?view=pending&source=pwa",
+  "start_url": "/admin.html?view=pending&source=pwa",
+  "scope": "/admin.html", "handle_links": "not-preferred", "capture_links": "none",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5b1220",
+  "theme_color": "#5b1220",
+  "lang": "en-GB",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/assets/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pending approvals",
+      "short_name": "Approvals",
+      "description": "Open registrations waiting for approval",
+      "url": "/admin.html?view=pending&source=shortcut",
+      "icons": [{ "src": "/assets/favicon.png", "sizes": "512x512", "type": "image/png" }]
+    }
+  ]
+}
