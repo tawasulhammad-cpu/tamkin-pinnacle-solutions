@@ -604,3 +604,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Final25 card min-width, normal word wrap, grid children auto width. */
 (function(){function fix(){if(!document.getElementById('tamkinFinal25')){var s=document.createElement('style');s.id='tamkinFinal25';s.textContent='main article,main section article{min-width:220px!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;flex:1 1 220px!important}main article h3,main article p{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}main [style*="grid"]>article,main [class*="grid"]>article{width:auto!important;display:block!important}main [style*="grid"],main [class*="grid"]{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}@media(max-width:640px){main article{min-width:0!important;width:auto!important;display:block!important}}';document.head.appendChild(s);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
+
+/* Final26 floating controls: text size horizontal by WhatsApp, right icons spaced, Sign out readable. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal26')){var s=document.createElement('style');s.id='tamkinFinal26';s.textContent=[
+'[aria-label="Text size"]{position:fixed!important;left:74px!important;right:auto!important;top:auto!important;bottom:14px!important;width:auto!important;min-height:48px!important;height:48px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:4px 10px!important;border-radius:999px!important;background:#fffdf8!important;border:1px solid #c9a227!important;z-index:9999!important;font-size:13px!important;color:#4a1020!important}',
+'[aria-label="Text size"] button{width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;border-radius:50%!important}',
+'#tamkinTools{right:16px!important;left:auto!important;top:auto!important;bottom:118px!important;width:56px!important;padding:10px 5px!important;gap:8px!important;overflow:visible!important}',
+'#tamkinTools button{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin:0 auto!important;overflow:visible!important}',
+'@media(max-width:760px){[aria-label="Text size"]{left:70px!important;bottom:12px!important}#tamkinTools{right:10px!important;bottom:104px!important}}'
+].join('');document.head.appendChild(s);}
+document.querySelectorAll('button,a').forEach(function(el){if((el.textContent||'').trim()==='Sign out'){el.style.cssText+=';background:#fffdf8!important;color:#4a1020!important;border:1px solid #c9a227!important;border-radius:999px!important;padding:8px 16px!important;font-weight:700!important;opacity:1!important';}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,1000);})();
