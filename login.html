@@ -14,4 +14,4 @@ try{const r=await fetch('https://tamkinpinnacle.online/login',{method:'POST',cre
 if(r.ok&&j.ok){m.className='msg ok';m.textContent=j.message||'Signed in. Opening the TAMKIN website…';location.assign('https://tamkinpinnacle.online/member/');return}
 else{m.className='msg err';m.textContent=j.error||'Sign-in failed.'}}
 catch(_){m.className='msg err';m.textContent='Could not reach the sign-in service.'}
-b.disabled=false;b.textContent='Sign in'});</script></body></html>
+b.disabled=false;b.textContent='Sign in'});</script><script src="font.js"></script></body></html>
