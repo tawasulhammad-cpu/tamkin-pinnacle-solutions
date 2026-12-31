@@ -505,3 +505,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Final13 scrub split file-type labels, empty brackets, internal wording; footer and side graphics. */
 (function(){function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){var t=n.nodeValue,nt=t.replace(/\b(Open|View|Download)\s+(Declaration\s+)?(Word|Excel|PDF)\b/gi,'$1 $2').replace(/\bDeclaration Word\b/gi,'Declaration').replace(/\b(WORD|EXCEL|DOCX|XLSX)\s*·\s*(EDITABLE|\d+\s*SHEETS)?/gi,'').replace(/\b\d+\s*sheets\b/gi,'').replace(/\(\s*\)/g,'').replace(/Excel workbook/gi,'workbook').replace(/workbook \(Excel\)/gi,'workbook').replace(/Internal legend/gi,'Legend').replace(/Final QA report/gi,'Final completeness report').replace(/\s+·\s*·\s+/g,' · ');if(nt!==t)n.nodeValue=nt;});document.querySelectorAll('span,small,em,strong,div,p').forEach(function(el){if(el.children.length===0&&/^(WORD|EXCEL|PDF|DOCX|XLSX|EDITABLE|\d+ SHEETS)$/i.test((el.textContent||'').trim()))el.remove();});document.querySelectorAll('#tamkinTools button,#tamkinTools a,nav[aria-label="Member tools"] button,nav[aria-label="Member tools"] a,#tamkinNotesBtn').forEach(function(el){var label=el.getAttribute('aria-label')||el.title||el.textContent.trim();if(label){el.setAttribute('aria-label',label);el.title=label;}el.querySelectorAll('*').forEach(function(c){if(c.children.length===0&&/[A-Za-z]{2,}/.test(c.textContent))c.textContent='';});[].slice.call(el.childNodes).forEach(function(c){if(c.nodeType===3&&/[A-Za-z]{2,}/.test(c.nodeValue))c.nodeValue='';});el.style.fontSize='18px';});var foot=document.querySelector('footer');if(!foot){var els=[].slice.call(document.querySelectorAll('section,div'));foot=els.filter(function(e){return /©|All rights reserved/i.test(e.textContent)&&e.textContent.length<1200;}).pop();}if(foot){foot.style.cssText+=';background:linear-gradient(135deg,#4a1020,#6b1f2a)!important;color:#fff8ec!important;padding:28px 22px!important;border-top:4px solid #c9a227!important';foot.querySelectorAll('*').forEach(function(e){e.style.color='#fff8ec';if(e.tagName==='A'){e.style.color='#ffd97a';e.style.textDecoration='underline';e.style.fontWeight='700';}});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
+
+/* Final14 modern editorial flattening, preserving identity. */
+(function(){function fix(){if(!document.getElementById('tamkinModern')){var s=document.createElement('style');s.id='tamkinModern';s.textContent=[
+'body{background:#f6f1e8!important;color:#2b2723!important;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif!important;line-height:1.65!important}',
+'main{max-width:1180px!important;margin:0 auto!important;padding-left:64px!important;padding-right:64px!important;box-sizing:border-box!important}',
+'@media(max-width:760px){main{padding-left:56px!important;padding-right:56px!important}}',
+'section,article{background-image:none!important;box-shadow:none!important;text-shadow:none!important;border:1px solid #e0d5c3!important;border-radius:14px!important}',
+'section{padding:clamp(22px,4vw,44px)!important;margin:22px 0!important}',
+'article{padding:20px!important;background:#fffdf8!important}',
+'h1,h2,h3{font-family:Georgia,Times New Roman,serif!important;letter-spacing:-.02em!important;line-height:1.12!important;color:#4a1020!important;text-shadow:none!important}',
+'h1{font-size:clamp(34px,6vw,64px)!important}h2{font-size:clamp(26px,4vw,42px)!important;margin-top:0!important}h3{font-size:clamp(19px,2.6vw,26px)!important}',
+'p,li{max-width:72ch;line-height:1.7!important}',
+'button,a{box-shadow:none!important;text-shadow:none!important;background-image:none!important;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important}',
+'button{border:1px solid #cbb99d!important;border-radius:999px!important;font-weight:650!important}',
+'button:hover,a:hover{transform:translateY(-1px)}',
+':focus-visible{outline:3px solid #c9a227!important;outline-offset:2px!important}',
+'img,svg,canvas{box-shadow:none!important;border-radius:12px!important;max-width:100%!important;height:auto}',
+'hr{border:0!important;height:2px!important;background:#c9a227!important;width:72px!important;margin:18px 0!important}',
+'table{border-collapse:collapse!important;box-shadow:none!important}th,td{border:1px solid #e0d5c3!important;padding:10px!important}th{background:#efe6d8!important;color:#4a1020!important}',
+'#tamkinTools,#tamkinTextSize,#tamkinNotesBtn,#tamkinProgress{background:#fffdf8!important;border:1px solid #ddd0ba!important;border-radius:999px!important;box-shadow:none!important}',
+'#tamkinTools button,#tamkinTextSize button{background:transparent!important;border:0!important;color:#4a1020!important}',
+'footer{background:#4a1020!important;background-image:none!important;color:#fff8ec!important;box-shadow:none!important}'
+].join('');document.head.appendChild(s);}
+document.querySelectorAll('a,button').forEach(function(el){var t=(el.textContent||'').trim();var nt=t.replace(/\s*\(\s*\)\s*/g,'').replace(/\b(Open|View|Download)\s+(Declaration\s+)?(Word|Excel|PDF)\b/gi,'$1 $2').trim();if(nt&&nt!==t&&el.children.length===0)el.textContent=nt;});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
