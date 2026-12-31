@@ -219,3 +219,25 @@ o._setZoom();}
 function wire(){document.querySelectorAll('a[href]').forEach(function(a){if(!isDoc(a))return;var p=samePath(a.href);a.removeAttribute('target');a.setAttribute('href','#document='+encodeURIComponent(p));a.dataset.docPath=p;a.onclick=function(e){e.preventDefault();open(p,a.textContent.trim());};});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();setTimeout(wire,700);setTimeout(wire,2000);setInterval(wire,4000);
 })();
+
+/* Site-wide click audit fix: affordance, anchors, cards/chips, overlay interception. */
+(function(){
+var routes=[[/declaration|private.*neutral|neutral|no sovereign|sovereign authority/i,'Neutrality'],[/neuromap|neuron map|how to read/i,'Neuron Map'],[/workbook|excel/i,'workbook'],[/market|opportunit/i,'Market'],[/stakeholder/i,'Stakeholder'],[/financial|finance/i,'Financial'],[/legal|compliance/i,'Legal'],[/roadmap/i,'Roadmap'],[/founder/i,'Founder'],[/visa/i,'Visa'],[/business services/i,'Business'],[/campus/i,'Campus'],[/administrative/i,'Administrative'],[/document centre|documents/i,'Document centre'],[/references|sources/i,'References'],[/framework|decision pathway/i,'institutional framework'],[/participation|investment/i,'Participation']];
+function heading(t){var hs=document.querySelectorAll('h1,h2,h3,h4');for(var i=0;i<hs.length;i++)if(hs[i].textContent.toLowerCase().indexOf(t.toLowerCase())>-1)return hs[i];return null;}
+function goText(txt){for(var i=0;i<routes.length;i++)if(routes[i][0].test(txt)){var h=heading(routes[i][1]);if(h){h.scrollIntoView({behavior:'smooth',block:'start'});h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){}return true;}}var h2=heading(txt.trim().slice(0,60));if(h2){h2.scrollIntoView({behavior:'smooth',block:'start'});return true;}return false;}
+function afford(el){el.style.cursor='pointer';el.style.pointerEvents='auto';if(el.tagName!=='A'&&el.tagName!=='BUTTON'){el.setAttribute('role','button');el.setAttribute('tabindex','0');el.style.textDecoration='underline dotted #9a7b2d 2px';el.style.textUnderlineOffset='3px';}}
+function fix(){
+ if(!document.getElementById('tamkinClickStyle')){var s=document.createElement('style');s.id='tamkinClickStyle';s.textContent='a,button,[role="button"]{pointer-events:auto}nav[aria-label="Member tools"]{pointer-events:none}nav[aria-label="Member tools"] a,nav[aria-label="Member tools"] button{pointer-events:auto}a:hover,button:hover,[role="button"]:hover{outline:2px solid #9a7b2d;outline-offset:2px}:focus-visible{outline:3px solid #741634;outline-offset:2px}';document.head.appendChild(s);}
+ document.querySelectorAll('a[href^="#"],button,[data-route],[data-final-route]').forEach(function(el){afford(el);});
+ document.querySelectorAll('[class*="card"],[class*="chip"],[class*="pill"],[class*="tag"],[data-section],[data-target]').forEach(function(el){var t=(el.textContent||'').trim();if(!t||t.length>220)return;if(el.querySelector('a,button'))return;if(routes.some(function(r){return r[0].test(t);})){afford(el);el.dataset.tamkinClick='1';}});
+ document.querySelectorAll('li,span,div').forEach(function(el){if(el.children.length>2)return;var t=(el.textContent||'').trim();if(t.length<4||t.length>90)return;if(/declaration|private.*neutral|no sovereign|sovereign authority/i.test(t)&&!el.closest('a,button,#tamkinDocViewer')){afford(el);el.dataset.tamkinClick='1';}});
+}
+document.addEventListener('click',function(e){
+ var route=e.target.closest('[data-route],[data-final-route]');if(route){e.preventDefault();goText(route.getAttribute('data-route')||route.getAttribute('data-final-route')||route.textContent);return;}
+ var a=e.target.closest('a[href^="#"]');if(a&&!a.dataset.docPath){var id=a.getAttribute('href').slice(1);if(id&&!document.getElementById(decodeURIComponent(id))){if(goText(a.textContent+' '+id))e.preventDefault();}return;}
+ var b=e.target.closest('button');if(b&&/neuromap|neuron map|how to read|workbook|market|stakeholder|financial|legal|roadmap|founder|declaration|neutral/i.test(b.textContent)&&!b.onclick){if(goText(b.textContent))e.preventDefault();return;}
+ var c=e.target.closest('[data-tamkin-click]');if(c&&!e.target.closest('a,button')){goText(c.textContent);}
+},true);
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tamkinClick){e.preventDefault();goText(e.target.textContent);}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,800);setTimeout(fix,2200);setInterval(fix,5000);
+})();
