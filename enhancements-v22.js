@@ -622,3 +622,12 @@ function chapterFor(n){for(var i=0;i<ranges.length;i++)if(n>=ranges[i][0]&&n<=ra
 function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(node){var m=node.nodeValue.match(/Chapter\s*0?\d+\s*-[^(]*\(section\s*(\d+)\)/i);if(m){var c=chapterFor(parseInt(m[1],10));if(c>=0)node.nodeValue=node.nodeValue.replace(/Chapter\s*0?\d+\s*-[^(]*/i,names[c]+' ');}});
 var region=document.querySelector('[aria-label="Six chapters"]');if(region){var cards=region.querySelectorAll('article');cards.forEach(function(card,idx){card.querySelectorAll('a').forEach(function(a){var m=(a.textContent||'').trim().match(/^(\d{2})/);if(m){var n=parseInt(m[1],10);if(chapterFor(n)!==idx)a.remove();}});});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,2000);})();
+
+/* Final28 progress slider top=beginning bottom=end, synced both ways. */
+(function(){function pct(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;return max>0?(h.scrollTop/max)*100:0;}
+function fix(){var sl=document.querySelector('input[type="range"][aria-label^="Reading progress"]');if(!sl)return;sl.style.setProperty('direction','ltr','important');
+if(!sl.dataset.tamkinDir){sl.dataset.tamkinDir='1';sl.addEventListener('input',function(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var target=((100-parseFloat(sl.value))/100)*max;window.scrollTo(0,target);},true);}
+if(document.activeElement!==sl)sl.value=String(Math.round(100-pct()));
+var r=document.querySelector('button[aria-label="Reset reading progress to top"]');if(r){r.textContent='\u21BA';r.onclick=function(){window.scrollTo(0,0);};}
+var c=document.querySelector('button[aria-label="Complete reading, go to end"]');if(c){c.textContent='\u2713';c.onclick=function(){window.scrollTo(0,document.documentElement.scrollHeight);};}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,500);window.addEventListener('scroll',fix,{passive:true});})();
