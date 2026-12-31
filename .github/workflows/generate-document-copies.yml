@@ -35,7 +35,7 @@ jobs:
               c.setFillColor(HexColor('#fff8ec')); c.setFont('Helvetica-Bold',13); c.drawString(15*mm,H-11*mm,row['Title'][:80])
               c.setFillColor(HexColor('#27272a')); c.setFont('Helvetica',9)
               png=src.replace('.md','.png')
-              if os.path.exists(png):
+              if png.endswith('.png') and os.path.exists(png):
                   c.drawImage(png,15*mm,y-105*mm,width=W-30*mm,height=100*mm,preserveAspectRatio=True,mask='auto'); y-=112*mm
               for raw in (text or row['Title']).splitlines():
                   line=raw.strip().lstrip('#').strip()
