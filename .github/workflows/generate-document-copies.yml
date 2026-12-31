@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install reportlab
+      - run: pip install --break-system-packages reportlab
       - name: Generate spreadsheet and PDF for each document
         run: |
           python3 - <<'PY'
