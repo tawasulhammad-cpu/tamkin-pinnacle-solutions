@@ -579,3 +579,20 @@ document.querySelectorAll('[aria-label="Text size"]').forEach(function(g,i){if(i
 document.querySelectorAll('button[aria-label="My Notes"]').forEach(function(b,i){if(i>0)b.remove();});
 var main=document.querySelector('main'),h1=main&&main.querySelector('h1'),ch=main&&main.querySelector('[aria-label="Six chapters"]');if(main&&h1&&ch){var hero=h1;while(hero.parentElement&&hero.parentElement!==main)hero=hero.parentElement;if(main.firstElementChild!==hero)main.insertBefore(hero,main.firstElementChild);if(ch.previousElementSibling!==hero&&hero.nextSibling)main.insertBefore(ch,hero.nextSibling);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,800);})();
+
+/* Redesign stage 1: premium institutional rhythm, cards, small WhatsApp icon. */
+(function(){function fix(){if(!document.getElementById('tamkinRedesign1')){var s=document.createElement('style');s.id='tamkinRedesign1';s.textContent=[
+'main{max-width:1240px!important;padding-left:76px!important;padding-right:76px!important}',
+'@media(max-width:900px){main{padding-left:58px!important;padding-right:58px!important}}',
+'main>section,main>div{border-radius:18px!important;border:1px solid #e3d6bf!important;border-top:3px solid #c9a227!important;padding:clamp(24px,4vw,48px)!important;margin:26px 0!important;background:#fffdf8!important}',
+'main>section:nth-of-type(even){background:#f5ecdc!important}',
+'main article{background:#ffffff!important;border:1px solid #e7dbc6!important;border-left:4px solid #741634!important;border-radius:14px!important;padding:22px!important;margin:8px!important;box-shadow:none!important}',
+'@media(min-width:1024px){main article{display:inline-block!important;width:calc(50% - 20px)!important;vertical-align:top!important;box-sizing:border-box!important}}',
+'h1{font-size:clamp(44px,7vw,84px)!important;letter-spacing:.02em!important}h2{border-bottom:2px solid #c9a227!important;padding-bottom:10px!important}',
+'a[aria-label^="Chat on WhatsApp"]{width:48px!important;height:48px!important;min-width:48px!important;border-radius:50%!important;padding:0!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important;left:14px!important;bottom:14px!important;background:#1faa55!important;color:#fff!important;overflow:hidden!important}',
+'a[aria-label^="Chat on WhatsApp"]::before{content:"\\1F4AC";font-size:22px;line-height:1}',
+'a[aria-label^="Chat on WhatsApp"] *{display:none!important}',
+'[aria-label="Text size"]{min-height:150px!important;justify-content:space-between!important;padding:12px 4px!important}',
+'#tamkinTools{top:400px!important}'
+].join('');document.head.appendChild(s);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
