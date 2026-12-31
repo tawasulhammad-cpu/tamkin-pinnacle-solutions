@@ -541,3 +541,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var seen={},nav=document.querySelector('nav[aria-label="Member tools"]');if(nav)nav.querySelectorAll('button').forEach(function(b){var k=b.getAttribute('aria-label')||b.title;if(seen[k])b.remove();else seen[k]=1;});
 var groups=document.querySelectorAll('[aria-label="Text size"]');groups.forEach(function(g,i){if(i>0)g.style.display='none';});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
+
+/* Final17 collapse tall empty regions; rail specificity. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal17')){var s=document.createElement('style');s.id='tamkinFinal17';s.textContent='#tamkinTools{top:344px!important}';document.head.appendChild(s);}
+document.querySelectorAll('main section,main div,body>div,body>section').forEach(function(el){var r=el.getBoundingClientRect();var txt=(el.innerText||'').trim();if(r.height>900&&txt.length<40&&!el.querySelector('img,svg,canvas,iframe')){el.style.setProperty('display','none','important');}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
