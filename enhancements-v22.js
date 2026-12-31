@@ -596,3 +596,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 '#tamkinTools{top:400px!important}'
 ].join('');document.head.appendChild(s);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
+
+/* Redesign stage 2 QC: quiet overlay, nav wrap, tablet breakpoint. */
+(function(){function fix(){if(!document.getElementById('tamkinRedesign2')){var s=document.createElement('style');s.id='tamkinRedesign2';s.textContent='body::before,body::after,main::before,main::after{opacity:.12!important}nav[aria-label="Main contents"]{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-width:1240px!important;margin:0 auto!important;padding:0 76px!important;box-sizing:border-box!important}nav[aria-label="Main contents"] button{font-size:14px!important;padding:10px 14px!important}@media(max-width:1100px){main article{width:calc(50% - 20px)!important}}@media(max-width:760px){main article{display:block!important;width:auto!important}nav[aria-label="Main contents"]{padding:0 58px!important}}';document.head.appendChild(s);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
