@@ -645,3 +645,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var tri="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cpath d='M80 120 L102 80 L124 120 Z' fill='%23741634' fill-opacity='.06'/%3E%3Cpath d='M450 360 L468 328 L486 360 Z' fill='%23c9a227' fill-opacity='.10'/%3E%3C/svg%3E\")";document.body.style.setProperty('background-image',tri,'important');document.body.style.setProperty('background-size','640px 640px','important');
 var tools=document.getElementById('tamkinTools');if(tools){tools.style.setProperty('right','34px','important');tools.style.setProperty('width','56px','important');}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,800);})();
+
+/* Final31 strip inline dense pattern, right icons inset. */
+(function(){function fix(){document.querySelectorAll('main *,header *,section,article').forEach(function(el){if(el.style&&el.style.backgroundImage)el.style.setProperty('background-image','none','important');});
+var tools=document.getElementById('tamkinTools');if(tools){tools.style.setProperty('transform','translateX(-44px)','important');tools.style.setProperty('right','34px','important');}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,800);})();
