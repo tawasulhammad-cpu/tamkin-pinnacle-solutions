@@ -241,3 +241,55 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.tamkinClick){e.preventDefault();goText(e.target.textContent);}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,800);setTimeout(fix,2200);setInterval(fix,5000);
 })();
+
+/* Adjustable reading progress + restored My Notes. */
+(function(){
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function progress(){
+ if(document.getElementById('tamkinProgress'))return;
+ var hidden=ls('tamkinProgressHidden')==='1';
+ var bar=document.createElement('div');bar.id='tamkinProgress';bar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:100001;background:#741634;color:#fff;padding:7px 10px;display:'+(hidden?'none':'flex')+';gap:8px;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.25)';
+ bar.innerHTML='<label for="tpRange" style="font-size:12px;font-weight:700;white-space:nowrap">Reading</label><input id="tpRange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Reading progress. Slide to move through the page" style="flex:1;min-width:90px;height:28px;accent-color:#c9a227;touch-action:pan-x"><span id="tpPct" aria-live="polite" style="min-width:42px;text-align:right">0%</span><button id="tpReset" type="button" style="padding:7px 9px;cursor:pointer">Reset</button><button id="tpComplete" type="button" style="padding:7px 9px;cursor:pointer">Complete</button><button id="tpHide" type="button" aria-label="Hide reading progress" style="padding:7px 9px;cursor:pointer">Hide</button>';
+ var restore=document.createElement('button');restore.id='tamkinProgressRestore';restore.type='button';restore.textContent='Reading progress';restore.style.cssText='position:fixed;top:8px;right:8px;z-index:100001;background:#741634;color:#fff;border:1px solid #c9a227;padding:9px 11px;cursor:pointer;display:'+(hidden?'block':'none');
+ document.body.appendChild(bar);document.body.appendChild(restore);
+ var range=bar.querySelector('#tpRange'),pct=bar.querySelector('#tpPct'),drag=false;
+ function max(){return Math.max(1,document.documentElement.scrollHeight-innerHeight);}
+ function sync(){if(drag)return;var v=Math.round(scrollY/max()*1000)/10;range.value=v;pct.textContent=Math.round(v)+'%';range.setAttribute('aria-valuetext',Math.round(v)+'% read');}
+ range.addEventListener('pointerdown',function(){drag=true;});range.addEventListener('pointerup',function(){drag=false;sync();});
+ range.addEventListener('input',function(){var v=parseFloat(range.value);pct.textContent=Math.round(v)+'%';scrollTo({top:max()*v/100,behavior:'auto'});});
+ bar.querySelector('#tpReset').onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+ bar.querySelector('#tpComplete').onclick=function(){scrollTo({top:max(),behavior:'smooth'});};
+ bar.querySelector('#tpHide').onclick=function(){bar.style.display='none';restore.style.display='block';ls('tamkinProgressHidden','1');restore.focus();};
+ restore.onclick=function(){bar.style.display='flex';restore.style.display='none';ls('tamkinProgressHidden','0');sync();range.focus();};
+ addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+}
+function notes(){
+ if(document.getElementById('tamkinNotesBtn'))return;
+ var saved={};try{saved=JSON.parse(ls('tamkinNotes')||'{}');}catch(e){}
+ var btn=document.createElement('button');btn.id='tamkinNotesBtn';btn.type='button';btn.textContent='My Notes';btn.setAttribute('aria-haspopup','dialog');btn.style.cssText='position:fixed;right:10px;bottom:92px;z-index:100000;background:#741634;color:#fff;border:1px solid #c9a227;padding:11px 14px;cursor:pointer;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+ var panel=document.createElement('section');panel.id='tamkinNotesPanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','My Notes');panel.style.cssText='position:fixed;top:54px;right:10px;bottom:86px;width:min(430px,calc(100vw - 20px));z-index:100002;background:#fff;border:1px solid #d8d2c4;border-top:6px solid #741634;box-shadow:0 18px 50px rgba(0,0,0,.32);display:none;flex-direction:column;padding:16px;color:#2f2f33';
+ panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;color:#741634">My Notes</h2><button id="tnClose" type="button" aria-label="Close My Notes" style="padding:8px 11px;cursor:pointer">Close</button></div>'
+ +'<label for="tnText" style="font-weight:700;margin-top:12px">Write your notes</label><textarea id="tnText" placeholder="Write here\u2026" style="flex:1;min-height:180px;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8d2c4;background:#fbfaf7"></textarea>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
+ +'<label>Font size <input id="tnSize" type="range" min="13" max="26" step="1" style="width:100%"></label>'
+ +'<label>Line spacing <input id="tnLine" type="range" min="1.2" max="2.2" step="0.1" style="width:100%"></label>'
+ +'<label>Font family <select id="tnFamily" style="width:100%;padding:8px"><option value="Georgia,serif">Georgia</option><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option><option value="Courier New,monospace">Courier New</option></select></label>'
+ +'<label>Font weight <select id="tnWeight" style="width:100%;padding:8px"><option value="400">Normal</option><option value="600">Semi-bold</option><option value="700">Bold</option></select></label>'
+ +'<label>Text colour <input id="tnColour" type="color" style="width:100%;height:38px"></label>'
+ +'<div style="align-self:end"><button id="tnSave" type="button" style="width:100%;background:#741634;color:#fff;border:1px solid #c9a227;padding:11px;cursor:pointer;font-weight:700">Save notes</button></div></div>'
+ +'<p id="tnStatus" aria-live="polite" style="margin:10px 0 0;color:#5b5b60">Saved on this device and to your account preferences when available.</p>';
+ document.body.appendChild(btn);document.body.appendChild(panel);
+ var ta=panel.querySelector('#tnText'),size=panel.querySelector('#tnSize'),line=panel.querySelector('#tnLine'),fam=panel.querySelector('#tnFamily'),weight=panel.querySelector('#tnWeight'),colour=panel.querySelector('#tnColour'),status=panel.querySelector('#tnStatus');
+ ta.value=saved.text||'';size.value=saved.size||17;line.value=saved.line||1.6;fam.value=saved.family||'Georgia,serif';weight.value=saved.weight||'400';colour.value=saved.colour||'#2f2f33';
+ function apply(){ta.style.fontSize=size.value+'px';ta.style.lineHeight=line.value;ta.style.fontFamily=fam.value;ta.style.fontWeight=weight.value;ta.style.color=colour.value;}
+ function save(){var data={text:ta.value,size:size.value,line:line.value,family:fam.value,weight:weight.value,colour:colour.value,updated:Date.now()};ls('tamkinNotes',JSON.stringify(data));status.textContent='Saved '+new Date().toLocaleTimeString()+'.';try{fetch('/member/api/prefs',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({notes:data})}).catch(function(){});}catch(e){}}
+ [size,line,fam,weight,colour].forEach(function(el){el.addEventListener('input',function(){apply();save();});});
+ ta.addEventListener('input',function(){status.textContent='Unsaved changes\u2026';clearTimeout(ta._t);ta._t=setTimeout(save,700);});
+ panel.querySelector('#tnSave').onclick=save;
+ btn.onclick=function(){panel.style.display='flex';apply();ta.focus();};
+ panel.querySelector('#tnClose').onclick=function(){save();panel.style.display='none';btn.focus();};
+ apply();
+}
+function init(){progress();notes();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,900);
+})();
