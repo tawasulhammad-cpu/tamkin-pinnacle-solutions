@@ -454,3 +454,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  document.querySelectorAll('#tamkinTools a,#tamkinTools button,nav[aria-label="Member tools"] a,nav[aria-label="Member tools"] button').forEach(function(el){var label=el.getAttribute('aria-label')||el.title||(el.textContent||'').replace(/^[^A-Za-z]+/,'').trim();if(!label)return;el.title=label;el.setAttribute('aria-label',label);var icon=el.querySelector('span[aria-hidden="true"]');if(!icon){icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent=/listen/i.test(label)?'\uD83C\uDFA7':/bookmark/i.test(label)?'\uD83D\uDD16':/ask/i.test(label)?'\u2753':/back/i.test(label)?'\u2B06\uFE0F':/notes/i.test(label)?'\uD83D\uDCDD':/guided|summary/i.test(label)?'\uD83E\uDDED':'\u25CF';icon.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:#741634;color:#fff;border:1px solid #c9a227';}el.innerHTML='';el.appendChild(icon);});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setTimeout(fix,2300);setInterval(fix,4000);})();
+
+/* Targeted: glossary internal terms, Founder Ask, graphics-only tools. */
+(function(){function fix(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){var t=n.nodeValue,nt=t.replace(/Glossary\s*-\s*legal terms vs internal terms/gi,'Glossary - legal terms and proposal terms').replace(/Internal terms create/gi,'Proposal terms create').replace(/internal terms/gi,'proposal terms').replace(/Internal terminology/gi,'Proposal terminology');if(nt!==t)n.nodeValue=nt;});
+ var heads=[].slice.call(document.querySelectorAll('h1,h2,h3,h4'));
+ var founder=heads.find(function(h){return/the thinking behind tamkin/i.test(h.textContent);});
+ var neuron=heads.find(function(h){return/the whole proposal in one picture/i.test(h.textContent);});
+ document.querySelectorAll('button,a').forEach(function(el){if(!/ask/i.test(el.textContent||el.getAttribute('aria-label')||''))return;if(founder&&neuron&&(founder.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)&&(el.compareDocumentPosition(neuron)&Node.DOCUMENT_POSITION_FOLLOWING))el.remove();});
+ document.querySelectorAll('#tamkinTools a,#tamkinTools button,nav[aria-label="Member tools"] a,nav[aria-label="Member tools"] button').forEach(function(el){var label=el.getAttribute('aria-label')||el.title||(el.textContent||'').replace(/^[^A-Za-z]+/,'').trim();if(!label)return;el.title=label;el.setAttribute('aria-label',label);el.style.fontSize='0';el.style.lineHeight='1';var icon=el.querySelector('span[aria-hidden="true"]');if(icon){icon.style.fontSize='20px';icon.style.lineHeight='1';}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setTimeout(fix,2300);setInterval(fix,3000);})();
