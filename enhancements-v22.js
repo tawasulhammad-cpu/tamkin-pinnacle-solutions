@@ -676,3 +676,10 @@ function fix(){document.querySelectorAll('body,main,header,section,article,div')
 var tools=document.getElementById('tamkinTools');if(tools){tools.style.setProperty('right','28px','important');tools.style.setProperty('transform','none','important');tools.style.setProperty('width','60px','important');tools.querySelectorAll('button').forEach(function(b){b.style.setProperty('margin','0 auto','important');b.style.setProperty('width','42px','important');});}
 var sl=document.querySelector('input[type="range"][aria-label^="Reading progress"]');if(sl){sl.style.setProperty('transform','rotate(180deg)','important');if(document.activeElement!==sl)sl.value=String(Math.round(pct()));}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,200);window.addEventListener('scroll',fix,{passive:true});})();
+
+/* Final37 hide large fixed decorative triangle overlay; thumb top at 0 bottom at 100. */
+(function(){function pct(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;return max>0?(h.scrollTop/max)*100:0;}
+function fix(){document.querySelectorAll('body>*').forEach(function(el){var cs=getComputedStyle(el);var r=el.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='absolute')&&r.width>500&&r.height>400&&!el.textContent.trim()&&!el.querySelector('button,a,input'))el.style.setProperty('display','none','important');});
+if(!document.getElementById('tamkinFinal37')){var s=document.createElement('style');s.id='tamkinFinal37';s.textContent='body::before,body::after,main::before,main::after,header::before,header::after{display:none!important;background-image:none!important}';document.head.appendChild(s);}
+var sl=document.querySelector('input[type="range"][aria-label^="Reading progress"]');if(sl){sl.style.setProperty('transform','none','important');if(document.activeElement!==sl)sl.value=String(Math.round(100-pct()));}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,100);window.addEventListener('scroll',fix,{passive:true});})();
