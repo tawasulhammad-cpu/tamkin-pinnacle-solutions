@@ -368,3 +368,9 @@ function textSize(){if(document.getElementById('tamkinTextSize'))return;var pct=
  box.addEventListener('pointerup',function(){if(drag)ls('tamkinTextSizePos',JSON.stringify({x:box.offsetLeft,y:box.offsetTop}));drag=null;});apply();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',textSize);else textSize();setTimeout(textSize,900);
 })();
+
+/* Founder restore: remove WhatsApp leads/removed evidence, full My Vision. */
+(function(){function fix(){
+ document.querySelectorAll('section,article,div,li,p,figure').forEach(function(el){var t=(el.textContent||'');if(el.children.length>6)return;if(/whatsapp[^.]{0,80}leads|leads[^.]{0,80}whatsapp/i.test(t)){var box=el.closest('figure,li,article,div')||el;box.style.display='none';box.setAttribute('aria-hidden','true');}});
+ document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){if(/my vision/i.test(h.textContent)){var box=h.closest('section,article,div')||h.parentElement;if(box){box.style.maxHeight='none';box.style.overflow='visible';box.querySelectorAll('*').forEach(function(el){el.style.maxHeight='none';el.style.overflow='visible';el.style.webkitLineClamp='unset';el.style.display=el.tagName==='DETAILS'?'block':el.style.display;if(el.tagName==='DETAILS')el.open=true;});}}});
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setTimeout(fix,2300);setInterval(fix,5000);})();
