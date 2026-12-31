@@ -293,3 +293,16 @@ function notes(){
 function init(){progress();notes();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setTimeout(init,900);
 })();
+
+/* Guided Path label + tools order: Ask above Back to Top. */
+(function(){function fix(){
+ document.querySelectorAll('button,a,[role="button"]').forEach(function(el){var t=(el.textContent||'').trim();
+  if(/guided path|view summary/i.test(t)){el.setAttribute('aria-label','Guided Path — View Summary');el.style.writingMode='horizontal-tb';el.style.transform='none';el.style.whiteSpace='normal';if(!/view summary/i.test(t))el.textContent='Guided Path — View Summary';}
+  if(/^ask\b/i.test(t))el.setAttribute('aria-label','Ask a question');
+  if(/back to top/i.test(t))el.setAttribute('aria-label','Back to Top');});
+ var tools=document.querySelector('nav[aria-label="Member tools"]');
+ if(tools){var items=[].slice.call(tools.children);var ask=items.find(function(el){return/^ask\b/i.test((el.textContent||'').trim());});var top=items.find(function(el){return/back to top/i.test(el.textContent||'');});
+  if(ask&&top&&ask.parentNode===top.parentNode)top.parentNode.insertBefore(ask,top);
+  tools.style.gap='6px';tools.querySelectorAll('a,button').forEach(function(el){el.style.whiteSpace='nowrap';el.style.flex='0 0 auto';});}
+ var guide=document.getElementById('tamkinGuide');if(guide&&!document.getElementById('tamkinGuideLabel')){var lab=document.createElement('div');lab.id='tamkinGuideLabel';lab.textContent='Guided Path — View Summary';lab.style.cssText='font-weight:700;color:#741634;background:#f4f1ea;border:1px solid #c9a227;padding:8px 10px;margin:6px 0;writing-mode:horizontal-tb';guide.insertBefore(lab,guide.firstChild);}
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setTimeout(fix,2300);setInterval(fix,5000);})();
