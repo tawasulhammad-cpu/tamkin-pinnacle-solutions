@@ -33,7 +33,7 @@ body{background:linear-gradient(115deg,#f4f4f5 0%,#e5e7eb 55%,#5f122b 130%)!impo
 <section class="card" aria-label="Private access">
 <h2>Private access</h2>
 <p class="note">Sign in if you are already approved. If you are new, request an account and create your own password there. You cannot access the information until Tawasul Hammad approves you by name.</p>
-<a class="submit" style="display:block;text-align:center;text-decoration:none" href="login.html">Sign in</a>
+<a id="evaluatorOpen" class="submit" style="display:none;text-align:center;text-decoration:none;background:#741634;border:2px solid #c9a227;color:#fff" href="/member/">Open presentation</a><script>fetch('/member/api/open-access',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d&&d.open)document.getElementById('evaluatorOpen').style.display='block'}).catch(function(){})</script><a class="submit" style="display:block;text-align:center;text-decoration:none" href="login.html">Sign in</a>
 <a class="submit" style="display:block;text-align:center;text-decoration:none;background:transparent;color:#5f122b;border:1px solid #c9a227" href="register.html">Request account</a>
 <p class="note">No password is sent by email. Approved users use the username and password they created.</p>
 </section>
