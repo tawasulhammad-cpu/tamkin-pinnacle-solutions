@@ -17,7 +17,7 @@ Narrative spine: Reality → Challenge → Opportunity → Insight → Concept �
 | 07 Standards & Quality Assurance | 02 The TAMKIN Concept · standards (cross-ref 04) | Full, in place | Cross-ref to 15 governance | Live heading/link checked |
 | 08 Founder Profile (existing approved profile/CV only) | 06 Evidence & Engagement · founder | Full, in place; no removed evidence restored | No 1441/Founder Evidence reintroduced | Live heading/link checked |
 | 09 Interactive Neuron Map — Explore the TAMKIN Ecosystem | 02 The TAMKIN Concept · ecosystem (cross-ref D12) | Full, interactive, in place | Diagram D12 complements, does not replace | Live heading/link checked |
-| 10 Documents & Drafts — 12 documents (2 PDF view-only, Word/Excel downloadable) | 06 Evidence & Engagement · documentation library | Full, in place | Incomplete heading 'ready to view and.' corrected in overlay to 'ready to view and download.'; PDF downloads hidden (view-only), View PDF contrast fixed | All 12 document links enumerated live |
+| 10 Documents & Drafts — 8 document articles (PDFs view-only, Word/Excel downloadable) | 06 Evidence & Engagement · documentation library | Full, in place | Incomplete heading 'ready to view and.' corrected in overlay to 'ready to view and download.'; PDF downloads hidden (view-only), View PDF contrast fixed | All 8 document links enumerated live |
 | 11 Our Services — service architecture and delivery model | 03 How the Model Works · services | Full, in place | Diagram D5 anchor | Live heading/link checked |
 | 12 How We Work — visa sequence and illustrative example | 03 How the Model Works · customer journey | Full, in place | Diagram D2 anchor; example stays illustrative | Live heading/link checked |
 | 13 Institutional Coordination Model | 03 How the Model Works · institutional interaction | Full, in place | Diagrams D3/D4; prospective vs agreed distinguished | Live heading/link checked |
@@ -41,10 +41,10 @@ Narrative spine: Reality → Challenge → Opportunity → Insight → Concept �
 | Founder silent active tracking | Unchanged | Full | Not touched | Code inspection |
 
 ## Documents (section 10, as published)
-Business Plan (PDF, view-only) · Investor Presentation (PDF, view-only) · Business Plan (Word) · Investor Presentation (PowerPoint) · Partnership Proposal (Word) · Business Profile (Word) · Concept Paper (Word) · Feasibility Study (Word) · Financial Model (Excel) · Operational Plan (Word) · Institutional Presentation (PowerPoint) · Founder CV (Word). Each remains reachable from Complete Documentation and from Chapter 06.
+Declaration of Neutrality (PDF view-only + Word) · Legal Claims Draft (Word) · Structural Operation Plan (Word) · Risks & Resolutions Draft (Word) · Supporting Details Draft (PDF view-only + Word) · Operational Structure Sheet (Excel) · Legalities Workbook (Excel) · Neuron Map Workbook (Excel). Founder résumé (PDF view + Word download) is in section 08. Each remains reachable from Complete Documentation and from Chapter 06.
 
 ## Reading levels
-Level 1 Essential: Executive Understanding Layer + chapter cards + diagram captions. Level 2 Full explanation: the 22 sections in Guided Presentation order. Level 3 Complete documentation: direct access to all 22 sections, expandable disclosures and the 12 documents. Levels use existing expandable/component patterns; no content is hidden from any level.
+Level 1 Essential: Executive Understanding Layer + chapter cards + diagram captions. Level 2 Full explanation: the 22 sections in Guided Presentation order. Level 3 Complete documentation: direct access to all 22 sections, expandable disclosures and the 8 documents. Levels use existing expandable/component patterns; no content is hidden from any level.
 
 ## Version / change log
 - Baseline: live member experience and repository main before this change (recoverable from git history).
