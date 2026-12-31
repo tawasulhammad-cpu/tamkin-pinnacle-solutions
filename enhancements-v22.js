@@ -559,3 +559,7 @@ var c=document.querySelector('button[aria-label="Complete reading, go to end"]')
 var tools=document.getElementById('tamkinTools');if(tools)tools.style.setProperty('top','380px','important');
 if(!document.getElementById('tamkinFinal19')){var s=document.createElement('style');s.id='tamkinFinal19';s.textContent='body{padding-top:132px!important}';document.head.appendChild(s);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
+
+/* Final20 muted triangle background, guidance below guided bar. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal20')){var s=document.createElement('style');s.id='tamkinFinal20';s.textContent='body{background-color:#f7f0e3!important;background-blend-mode:soft-light!important}nav[aria-label="Guidance"]{margin-top:150px!important}';document.head.appendChild(s);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
