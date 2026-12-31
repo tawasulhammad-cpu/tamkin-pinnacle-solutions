@@ -1,0 +1,3 @@
+# Revised content, traceability, contradictions, implementation
+
+Revised homepage headline and supporting statement, values reconciliation, founder, services five questions are in overlay and editorial-audit.md. Traceability: inventory six chapters, terminology table, editorial overlay, founder docs/founder.md, visual docs/visual-enhancement.md, cross QA live member/front/admin. Contradictions: Ltd hero in KV scrubbed by overlay; earlier values reconciled visibly; historical partnerships not current TAMKIN partnerships; pathway hypothesis not universal. Implementation: enhancements v11, Workers Builds deploy, Cloudflare cache purge, rollback by reverting commit.
