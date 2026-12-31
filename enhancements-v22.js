@@ -665,3 +665,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.body.style.setProperty('padding-bottom','84px','important');
 [['button[aria-label="Reset reading progress to top"]','\u21BA'],['button[aria-label="Complete reading, go to end"]','\u2713'],['button[aria-label="Hide reading progress"]','\u2715']].forEach(function(p){var b=document.querySelector(p[0]);if(b){b.textContent=p[1];b.style.cssText+=';width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;font-size:18px!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important';}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,800);})();
+
+/* Final35 stabilise: no animation/transition shifting, no dense pattern, no overlaps. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal35')){var s=document.createElement('style');s.id='tamkinFinal35';s.textContent='*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html,body{overflow-x:hidden!important}main section,main article{position:static!important;transform:none!important}button:hover,a:hover{transform:none!important}';document.head.appendChild(s);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();})();
