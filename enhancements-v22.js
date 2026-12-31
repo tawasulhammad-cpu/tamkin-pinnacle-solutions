@@ -123,7 +123,7 @@ document.querySelectorAll('a').forEach(function(a){var h=(a.getAttribute('href')
 function heading(txt){var hs=document.querySelectorAll('h1,h2,h3');for(var i=0;i<hs.length;i++){if(hs[i].textContent.toLowerCase().indexOf(txt.toLowerCase())>-1)return hs[i];}return null;}
 function blockFor(txt){var h=heading(txt);if(!h)return null;return h.closest('section,main,article,div')||h;}
 function consolidate(){
- var h1=heading('TAMKIN');if(!h1)return;
+ var h1=document.querySelector('h1');if(!h1)return;
  var hero=h1.closest('section,header,div')||h1;
  while(hero.parentElement&&hero.parentElement!==document.body&&hero.parentElement.tagName!=='MAIN'){hero=hero.parentElement;}
  var route=document.getElementById('tamkinEvaluatorRoute');
