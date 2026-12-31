@@ -752,3 +752,8 @@ function fix(){var sl=document.querySelector('input[type="range"][aria-label^="R
 function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var t=n.nodeValue;reps.forEach(function(r){t=t.split(r[0]).join(r[1]);});if(t!==n.nodeValue)n.nodeValue=t;}
 var main=document.querySelector('main');var h1=null;document.querySelectorAll('main h1').forEach(function(h){if(h.textContent.trim()==='TAMKIN')h1=h;});if(main&&h1){var hero=h1;while(hero.parentElement&&hero.parentElement!==main)hero=hero.parentElement;if(hero.parentElement===main&&main.firstElementChild!==hero)main.insertBefore(hero,main.firstElementChild);var ch=document.querySelector('main [aria-label="Six chapters"]');if(ch&&hero.nextElementSibling!==ch)main.insertBefore(ch,hero.nextElementSibling);}}
 [0,500,1500,3000,6000].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final50 hide duplicate back-to-top behind tools pill; reveal page once settled. */
+(function(){function fix(){document.querySelectorAll('button[aria-label="Back to top"]').forEach(function(b){if(!b.closest('#tamkinTools'))b.style.setProperty('display','none','important');});}
+function reveal(){document.documentElement.style.setProperty('visibility','visible','important');document.documentElement.style.setProperty('opacity','1','important');}
+[0,500,1500,3000].forEach(function(t){setTimeout(fix,t);});setTimeout(function(){fix();reveal();},2200);setTimeout(reveal,4000);})();
