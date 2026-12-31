@@ -1,0 +1,24 @@
+%% MAP-004 Three-track separation shared support | v1.0 | 2026-12-31 | Education, Professional, Community tracks
+flowchart TD
+ N0["Track 1: Education and student support<br/>[proposed]"]:::proposed
+ N1["Track 2: Professional and employer liaison<br/>[proposed]"]:::proposed
+ N2["Track 3: Community and welfare navigation<br/>[proposed]"]:::proposed
+ N3["Shared: intake, safeguarding, records<br/>[internal]"]:::internal
+ N4["Shared: finance and fee separation<br/>[internal]"]:::internal
+ N5["Shared: governance, risk, complaints<br/>[internal]"]:::internal
+ N6["No cross-subsidy without approval<br/>[internal]"]:::internal
+ N7["No track borrows authority from another<br/>[internal]"]:::internal
+ N0 --> N3
+ N1 --> N3
+ N2 --> N3
+ N3 --> N4
+ N4 --> N5
+ N5 --> N6
+ N6 --> N7
+ classDef verified fill:#ffffff,stroke:#2e6b4f,stroke-width:2px,color:#222
+ classDef proposed fill:#ffffff,stroke:#741634,stroke-width:2px,color:#222
+ classDef conditional fill:#ffffff,stroke:#9a7b2d,stroke-width:2px,color:#222
+ classDef pending fill:#ffffff,stroke:#666666,stroke-width:2px,color:#222
+ classDef unverified fill:#ffffff,stroke:#a33b3b,stroke-width:2px,color:#222
+ classDef independent fill:#ffffff,stroke:#345a7a,stroke-width:2px,color:#222
+ classDef internal fill:#ffffff,stroke:#4a4a4a,stroke-width:2px,color:#222

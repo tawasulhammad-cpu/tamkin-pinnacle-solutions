@@ -1,0 +1,27 @@
+%% MAP-007 Data lifecycle | v1.0 | 2026-12-31 | Personal data collection to deletion
+flowchart TD
+ N0["Collect minimum, lawful basis stated<br/>[proposed]"]:::proposed
+ N1["Consent or contract and privacy notice<br/>[pending]"]:::pending
+ N2["Secure storage, role-based access<br/>[internal]"]:::internal
+ N3["Use only for stated purpose<br/>[internal]"]:::internal
+ N4["Share only with named authority or provider<br/>[conditional]"]:::conditional
+ N5["Retention schedule applied<br/>[internal]"]:::internal
+ N6["Access, correction, deletion rights<br/>[conditional]"]:::conditional
+ N7["Breach detection and notification<br/>[internal]"]:::internal
+ N8["Deletion or anonymisation certified<br/>[internal]"]:::internal
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ N3 --> N4
+ N4 --> N5
+ N5 --> N6
+ N2 -->|"if breach"| N7
+ N6 --> N8
+ N5 --> N8
+ classDef verified fill:#ffffff,stroke:#2e6b4f,stroke-width:2px,color:#222
+ classDef proposed fill:#ffffff,stroke:#741634,stroke-width:2px,color:#222
+ classDef conditional fill:#ffffff,stroke:#9a7b2d,stroke-width:2px,color:#222
+ classDef pending fill:#ffffff,stroke:#666666,stroke-width:2px,color:#222
+ classDef unverified fill:#ffffff,stroke:#a33b3b,stroke-width:2px,color:#222
+ classDef independent fill:#ffffff,stroke:#345a7a,stroke-width:2px,color:#222
+ classDef internal fill:#ffffff,stroke:#4a4a4a,stroke-width:2px,color:#222

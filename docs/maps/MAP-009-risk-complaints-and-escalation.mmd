@@ -1,0 +1,25 @@
+%% MAP-009 Risk complaints and escalation | v1.0 | 2026-12-31 | Harm, complaint and remedy
+flowchart TD
+ N0["Risk or complaint received<br/>[pending]"]:::pending
+ N1["Acknowledge and triage severity<br/>[internal]"]:::internal
+ N2["Immediate harm stopped<br/>[conditional]"]:::conditional
+ N3["Investigate independently of handler<br/>[internal]"]:::internal
+ N4["Remedy: correction, apology, refund review<br/>[conditional]"]:::conditional
+ N5["External: regulator, court, ombudsman<br/>[independent]"]:::independent
+ N6["Lessons and register updated<br/>[internal]"]:::internal
+ N7["Repeat-risk stop-work review<br/>[internal]"]:::internal
+ N0 --> N1
+ N1 --> N2
+ N2 --> N3
+ N3 --> N4
+ N4 --> N6
+ N3 -->|"if unresolved"| N5
+ N5 --> N6
+ N6 --> N7
+ classDef verified fill:#ffffff,stroke:#2e6b4f,stroke-width:2px,color:#222
+ classDef proposed fill:#ffffff,stroke:#741634,stroke-width:2px,color:#222
+ classDef conditional fill:#ffffff,stroke:#9a7b2d,stroke-width:2px,color:#222
+ classDef pending fill:#ffffff,stroke:#666666,stroke-width:2px,color:#222
+ classDef unverified fill:#ffffff,stroke:#a33b3b,stroke-width:2px,color:#222
+ classDef independent fill:#ffffff,stroke:#345a7a,stroke-width:2px,color:#222
+ classDef internal fill:#ffffff,stroke:#4a4a4a,stroke-width:2px,color:#222

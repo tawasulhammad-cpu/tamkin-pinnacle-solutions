@@ -1,4 +1,4 @@
-# TAMKIN Pinnacle Solutions Ltd.
+# TAMKIN Pinnacle Solutions (proposed private enterprise, Northern Cyprus)
 
 Private-access website with founder-approved member accounts.
 
@@ -25,3 +25,6 @@ Private-access website with founder-approved member accounts.
 
 - This repository is public, so the historical full website is visible in git history. The Worker session controls access through the live member route; for true content privacy, move the site source to private storage (for example R2/KV) or a private repository with a Worker token.
 - No passwords, tokens or private credentials are stored in this repository. Worker secrets are configured in Cloudflare.
+
+## Institutional framework (2026-12-31)
+See docs/institutional-framework.md and docs/maps/README.md. No approval, partnership, authority, demand, funding or legal certainty is claimed.
