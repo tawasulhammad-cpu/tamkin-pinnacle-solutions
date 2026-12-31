@@ -840,3 +840,19 @@ if(!d.textContent.trim()&&!d.querySelector('img,svg,canvas,button,a,input,iframe
 document.querySelectorAll('main img').forEach(function(im,i){im.loading=i<2?'eager':'lazy';im.decoding='async';});
 var sl=document.querySelector('input[type="range"][aria-label^="Reading progress"]');var zone=document.getElementById('tamkinSliderZone');if(sl&&zone&&sl.parentElement!==zone)zone.appendChild(sl);}
 [0,600,1800,4000,7000].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final62 portrait natural size, slider gap, unwanted words/things scrub. */
+(function(){var rep=[['Additional Recommendations Register (live)','Recommendations register'],['Deliverables A-O status','Deliverables status'],['UX register and simulated testing','Evaluation register'],['TAMKIN Preservation and Design Report','Preservation report'],['claim grade 1–6, history H1–H6, ',''],['Revised entry:',''],['Explore detail','More detail'],['Press any menu item below — only its highlights open here, in the upper menu.',''],['Home › Framework › Institutional overview',''],['framework ·','Framework ·'],['map ·','Map ·'],['Search_documents','Search documents'],['Filter_documents','Filter documents'],['Audience pathways A–F','Audience pathways'],['FTE as published','planned roles'],['(plan; planned roles)','(plan)']];
+function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue;rep.forEach(function(r){v=v.split(r[0]).join(r[1]);});v=v.replace(/^D\d+ - /,'');if(v!==n.nodeValue)n.nodeValue=v;}
+document.querySelectorAll('main h3').forEach(function(h){h.textContent=h.textContent.replace(/^D\d+ - /,'');});
+var seen={};document.querySelectorAll('main *').forEach(function(el){if(el.children.length===0&&/^Chapter \d+ - .*\(section \d+\)$/.test(el.textContent.trim())){var k=el.textContent.trim();if(seen[k])el.style.setProperty('display','none','important');seen[k]=1;}});
+document.querySelectorAll('a,button').forEach(function(el){if(el.textContent.trim()==='Skip to content'){el.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden';}});
+document.querySelectorAll('input[aria-label="Search_documents"],input[placeholder*="Search_documents"]').forEach(function(i){i.setAttribute('aria-label','Search documents');i.placeholder='Search documents';});
+document.querySelectorAll('img[alt*="Tawasul"],img[alt*="Founder"],img[alt*="founder"]').forEach(function(im){[['width','min(460px,100%)'],['height','auto'],['max-height','none'],['object-fit','contain'],['display','block'],['margin','0 auto 18px'],['filter','brightness(.94) contrast(1.06) saturate(1.04)']].forEach(function(p){im.style.setProperty(p[0],p[1],'important');});});
+var zone=document.getElementById('tamkinSliderZone');if(zone){zone.style.setProperty('margin-top','38px','important');zone.style.setProperty('height','160px','important');var sl=zone.querySelector('input[type="range"]');if(sl)sl.style.setProperty('width','140px','important');}}
+[0,600,1800,4000,7000].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final63 chapter eyebrow duplicates removed incl Chapter 03 section 10; founder tracking heartbeat preserved. */
+(function(){function fix(){var seen={};var w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT),n,nodes=[];while(n=w.nextNode())nodes.push(n);nodes.forEach(function(t){var k=t.nodeValue.trim();if(/^Chapter \d+ - .*\(section \d+\)$/.test(k)){if(seen[k]){var p=t.parentElement;if(p&&p.textContent.trim()===k)p.style.setProperty('display','none','important');else t.nodeValue='';}seen[k]=1;}});}
+[0,600,1800,4000,7000].forEach(function(t){setTimeout(fix,t);});
+if(!window.__tamkinHeartbeat){window.__tamkinHeartbeat=setInterval(function(){try{fetch('/member/api/activity/heartbeat',{method:'POST',credentials:'include',keepalive:true}).catch(function(){});}catch(e){}},30000);}})();
