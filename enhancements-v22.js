@@ -876,3 +876,8 @@ if(!document.getElementById('tamkinAudienceGrid')){var h=null;document.querySele
 /* Final68 content always visible, no blank page. */
 (function(){function fix(){[document.documentElement,document.body].forEach(function(el){if(el){el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');}});document.querySelectorAll('body > header,body > nav,body > main,body > footer,body > div,main > section,main > article,main > div,main > nav').forEach(function(el){if(el.id==='tamkinPanel')return;el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');el.style.setProperty('transform','none','important');if(getComputedStyle(el).display==='none'&&el.textContent.trim().length>20)el.style.setProperty('display','block','important');});document.body.style.setProperty('background-color','#f7f0e3','important');}
 [0,300,1000,2500,5000,8000].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final69 remove full-screen empty overlay covering content. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal69')){var s=document.createElement('style');s.id='tamkinFinal69';s.textContent='body::before,body::after,main::before,main::after{display:none!important;content:none!important}';document.head.appendChild(s);}
+document.querySelectorAll('body > div,body > aside,body > section').forEach(function(el){var cs=getComputedStyle(el);var r=el.getBoundingClientRect();if((cs.position==='fixed'||cs.position==='absolute')&&r.width>innerWidth*0.8&&r.height>innerHeight*0.8&&!el.textContent.trim()&&!el.querySelector('button,a,input,img'))el.style.setProperty('display','none','important');});}
+[0,300,1000,2500,5000,8000].forEach(function(t){setTimeout(fix,t);});})();
