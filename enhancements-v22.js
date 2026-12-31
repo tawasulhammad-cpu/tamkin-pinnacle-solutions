@@ -563,3 +563,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Final20 muted triangle background, guidance below guided bar. */
 (function(){function fix(){if(!document.getElementById('tamkinFinal20')){var s=document.createElement('style');s.id='tamkinFinal20';s.textContent='body{background-color:#f7f0e3!important;background-blend-mode:soft-light!important}nav[aria-label="Guidance"]{margin-top:150px!important}';document.head.appendChild(s);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
+
+/* Final21 guided static, filled triangles, scroll restore, hero first, dedupe controls. */
+(function(){try{history.scrollRestoration='manual';}catch(e){}
+function fix(){if(!document.getElementById('tamkinFinal21')){var s=document.createElement('style');s.id='tamkinFinal21';var tri="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cpath d='M40 70 L62 30 L84 70 Z' fill='%23741634' fill-opacity='.10'/%3E%3Cpath d='M170 120 L188 88 L206 120 Z' fill='%23c9a227' fill-opacity='.16'/%3E%3Cpath d='M90 210 L104 184 L118 210 Z' fill='%2371717a' fill-opacity='.12'/%3E%3Cpath d='M220 230 L232 208 L244 230 Z' fill='%23741634' fill-opacity='.08'/%3E%3C/svg%3E\")";s.textContent='#tamkinGuide{position:static!important;margin:10px auto!important}body{background-color:#f7f0e3!important;background-image:'+tri+'!important;background-blend-mode:normal!important}nav[aria-label="Guidance"]{margin-top:0!important;position:relative!important}';document.head.appendChild(s);}
+var main=document.querySelector('main');var h1=main&&main.querySelector('h1');if(main&&h1){var hero=h1;while(hero.parentElement&&hero.parentElement!==main)hero=hero.parentElement;if(main.firstElementChild!==hero)main.insertBefore(hero,main.firstElementChild);}
+var groups=document.querySelectorAll('[aria-label="Text size"]');groups.forEach(function(g,i){if(i>0)g.remove();});
+var notes=document.querySelectorAll('button[aria-label="My Notes"],#tamkinNotesBtn');notes.forEach(function(b,i){if(i>0)b.remove();});}
+function init(){fix();if(!location.hash)setTimeout(function(){window.scrollTo(0,0);},60);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setInterval(fix,4000);})();
