@@ -141,7 +141,7 @@ function consolidate(){
   route.addEventListener('click',function(e){var b=e.target.closest('[data-route]');if(!b)return;var h=heading(b.getAttribute('data-route'));if(h)h.scrollIntoView({behavior:'smooth',block:'start'});});
  }
  if(hero.parentNode&&route.previousElementSibling!==hero){hero.parentNode.insertBefore(route,hero.nextSibling);}
- var blocks=[document.getElementById('tamkinChapters'),blockFor('Purpose, in plain language'),document.getElementById('tamkinFramework')||blockFor('Explore the system')];
+ var blocks=[document.getElementById('tamkinChapters'),blockFor('Clarity in Process'),document.getElementById('institutional-framework')];
  var after=route;
  blocks.forEach(function(b){if(!b||b===route||b===hero)return;if(b.tagName==='MAIN'){b.setAttribute('role','region');b.setAttribute('aria-label','TAMKIN framework');}if(after.parentNode&&b.previousElementSibling!==after){after.parentNode.insertBefore(b,after.nextSibling);}after=b;});
 }
@@ -149,3 +149,32 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(consolidate,600);setTimeout(consolidate,1800);
 })();
 
+
+/* Final ecosystem, divisions, workbook, Neutrality and responsive visibility. */
+(function(){
+function findHeading(t){var h=document.querySelectorAll('h1,h2,h3');for(var i=0;i<h.length;i++)if(h[i].textContent.toLowerCase().indexOf(t.toLowerCase())>-1)return h[i];return null;}
+function go(t){var h=findHeading(t);if(h)h.scrollIntoView({behavior:'smooth',block:'start'});}
+function enhance(){
+ if(!document.getElementById('tamkinFinalStyle')){var st=document.createElement('style');st.id='tamkinFinalStyle';st.textContent='html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas{max-width:100%;height:auto}table{display:block;max-width:100%;overflow-x:auto}h1,h2,h3,p,li{overflow-wrap:break-word}#tamkinDivisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}.tamkin-division{background:#f4f1ea;border:1px solid #d8d2c4;border-top:4px solid #741634;padding:16px;color:#2f2f33}.tamkin-division h3{color:#741634;margin-top:0}@media(max-width:700px){#tamkinEvaluatorRoute{margin:16px!important;padding:18px!important}}';document.head.appendChild(st);}
+ var route=document.getElementById('tamkinEvaluatorRoute');
+ if(route&&!document.getElementById('tamkinDivisions')){
+  var d=document.createElement('div');
+  d.innerHTML='<h3 style="color:#741634">Four connected divisions, one exploration ecosystem</h3>'
+  +'<div id="tamkinDivisions">'
+  +[['Visa Services','Mobility and documentation pathways, connected to institutional guidance and compliance.'],['Business Services','Formation, coordination and operational support for organisations and founders.'],['Campus Services','Education pathways, student support and academic coordination.'],['Administrative Services','Records, process, governance and day-to-day institutional administration.']].map(function(x){return '<article class="tamkin-division"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>';}).join('')
+  +'</div>'
+  +'<p><strong>Opportunities and market:</strong> read the market, stakeholder and operational sections together: each division creates referrals, shared administration and evidence for the others, rather than operating as a fragment.</p>'
+  +'<p><strong>Participation and investment:</strong> participation is prospective only. No investment terms, returns, guarantees or offer are made on this page; any future discussion requires separate written terms, due diligence and legal review.</p>'
+  +'<p><strong>Workbook:</strong> the Excel workbook is a downloadable, read-only reference companion. Use the sheet names and figures exactly as shown in the workbook section and file; explanations and qualifications remain on this page and in the documents.</p>'
+  +'<nav aria-label="Final exploration shortcuts" style="display:flex;flex-wrap:wrap;gap:10px">'
+  +['Market','Stakeholders','Financial','Legal','Roadmap','Founder','Workbook','Neutrality'].map(function(t){return '<button type="button" data-final-route="'+t+'" style="background:#fff;color:#741634;border:1px solid #9a7b2d;padding:9px 12px;cursor:pointer">'+t+'</button>';}).join('')+'</nav>';
+  route.appendChild(d);
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-final-route]');if(b)go(b.getAttribute('data-final-route'));});
+ }
+ var n=findHeading('Neutrality');
+ if(n){var box=n.closest('section,article,div')||n;box.style.background='#f4f1ea';box.style.border='1px solid #9a7b2d';box.style.borderTop='5px solid #741634';box.style.color='#2f2f33';box.style.maxHeight='none';box.style.overflow='visible';box.querySelectorAll('*').forEach(function(el){el.style.maxHeight='none';if(el.style.overflow==='hidden')el.style.overflow='visible';});}
+ document.querySelectorAll('a[href$=".xlsx"],a[href*=".xlsx?"]').forEach(function(a){a.setAttribute('download','');a.setAttribute('aria-label',(a.textContent.trim()||'Download Excel workbook')+' (read-only reference)');});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
+setTimeout(enhance,700);setTimeout(enhance,2000);
+})();
