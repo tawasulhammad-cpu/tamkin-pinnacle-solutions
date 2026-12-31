@@ -897,3 +897,7 @@ document.querySelectorAll('body > header,body > nav,body > main,body > footer').
 (function(){try{history.scrollRestoration='manual';}catch(e){}
 function fix(){if(!location.hash)window.scrollTo(0,0);document.querySelectorAll('button').forEach(function(b){if(b.textContent.indexOf('Return to reading')>-1&&b.parentElement){var active=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.paused);b.parentElement.style.setProperty('display',active?'flex':'none','important');}});document.body.style.setProperty('padding-bottom','90px','important');}
 [0,300,1000,2000,3500].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final73 all content visible. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal73')){var s=document.createElement('style');s.id='tamkinFinal73';s.textContent='html,body,header,nav,main,footer,section,article,div,h1,h2,h3,h4,p,li,a,span{visibility:visible!important;opacity:1!important}main{background:transparent!important}';document.head.appendChild(s);}}
+[0,300,1000,2500,5000].forEach(function(t){setTimeout(fix,t);});})();
