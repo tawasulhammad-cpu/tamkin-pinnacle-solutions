@@ -1,0 +1,58 @@
+name: Generate document copies
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install reportlab
+      - name: Generate spreadsheet and PDF for each document
+        run: |
+          python3 - <<'PY'
+          import csv, os, textwrap
+          from reportlab.lib.pagesizes import A4
+          from reportlab.lib.units import mm
+          from reportlab.lib.colors import HexColor
+          from reportlab.pdfgen import canvas
+          os.makedirs('docs/copies', exist_ok=True)
+          rows=list(csv.DictReader(open('docs/document-centre-copies.csv')))
+          for row in rows:
+              src=row['Source'].lstrip('/')
+              slug=os.path.splitext(os.path.basename(src))[0]
+              text=''
+              if os.path.exists(src) and src.endswith('.md'):
+                  text=open(src,encoding='utf-8',errors='ignore').read()
+              elif src.endswith('.pdf'):
+                  text=row['Title']+'\n\nActual PDF atlas: '+row['Source']
+              with open(f'docs/copies/{slug}.csv','w',newline='',encoding='utf-8') as f:
+                  w=csv.writer(f); w.writerow(['Title','Source','Last reviewed','Version','Status','Content']); w.writerow([row['Title'],row['Source'],'31 December 2026','1.0','Draft - not approved',text])
+              c=canvas.Canvas(f'docs/copies/{slug}.pdf',pagesize=A4)
+              W,H=A4; y=H-18*mm
+              c.setFillColor(HexColor('#4a1020')); c.rect(0,H-16*mm,W,16*mm,fill=1,stroke=0)
+              c.setFillColor(HexColor('#fff8ec')); c.setFont('Helvetica-Bold',13); c.drawString(15*mm,H-11*mm,row['Title'][:80])
+              c.setFillColor(HexColor('#27272a')); c.setFont('Helvetica',9)
+              png=src.replace('.md','.png')
+              if os.path.exists(png):
+                  c.drawImage(png,15*mm,y-105*mm,width=W-30*mm,height=100*mm,preserveAspectRatio=True,mask='auto'); y-=112*mm
+              for raw in (text or row['Title']).splitlines():
+                  line=raw.strip().lstrip('#').strip()
+                  for part in textwrap.wrap(line,105) or ['']:
+                      if y<16*mm:
+                          c.showPage(); y=H-18*mm; c.setFont('Helvetica',9); c.setFillColor(HexColor('#27272a'))
+                      c.drawString(15*mm,y,part.encode('latin-1','replace').decode('latin-1')); y-=4.6*mm
+              c.setFont('Helvetica-Bold',9); c.setFillColor(HexColor('#741634'))
+              if y<16*mm: c.showPage(); y=H-18*mm
+              c.drawString(15*mm,y,'Last reviewed 31 December 2026 - Version 1.0 - Draft - not approved')
+              c.save()
+          print('generated',len(rows))
+          PY
+      - name: Commit copies
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add docs/copies
+          git diff --cached --quiet || git commit -m "Generate spreadsheet and PDF copy for each document"
+          git push
