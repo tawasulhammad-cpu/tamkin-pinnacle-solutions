@@ -892,3 +892,8 @@ document.body.style.setProperty('padding-bottom','90px','important');document.bo
 (function(){function fix(){var p=document.getElementById('tamkinPanel');if(p&&!p.classList.contains('open')){p.style.setProperty('transform','translateX(105%)','important');p.style.setProperty('visibility','hidden','important');}
 document.querySelectorAll('body > header,body > nav,body > main,body > footer').forEach(function(el){el.style.setProperty('position','relative','important');el.style.setProperty('z-index','1','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}
 [0,300,1000,2500,5000,8000].forEach(function(t){setTimeout(fix,t);});})();
+
+/* Final72 start at top, blank tail collapsed, idle Return bar hidden. */
+(function(){try{history.scrollRestoration='manual';}catch(e){}
+function fix(){if(!location.hash)window.scrollTo(0,0);document.querySelectorAll('button').forEach(function(b){if(b.textContent.indexOf('Return to reading')>-1&&b.parentElement){var active=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.paused);b.parentElement.style.setProperty('display',active?'flex':'none','important');}});document.body.style.setProperty('padding-bottom','90px','important');}
+[0,300,1000,2000,3500].forEach(function(t){setTimeout(fix,t);});})();
