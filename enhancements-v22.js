@@ -572,3 +572,10 @@ var groups=document.querySelectorAll('[aria-label="Text size"]');groups.forEach(
 var notes=document.querySelectorAll('button[aria-label="My Notes"],#tamkinNotesBtn');notes.forEach(function(b,i){if(i>0)b.remove();});}
 function init(){fix();if(!location.hash)setTimeout(function(){window.scrollTo(0,0);},60);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setInterval(fix,4000);})();
+
+/* Final22 footer nav contrast, pseudo triangles, fast dedupe, chapters after hero. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal22')){var s=document.createElement('style');s.id='tamkinFinal22';s.textContent='nav[aria-label="Footer"]{background:transparent!important;background-image:none!important;color:#fff8ec!important}nav[aria-label="Footer"] a,nav[aria-label="Footer"] button{color:#ffd97a!important;background:transparent!important}body::before,body::after,main::before,main::after{opacity:.35!important}#tamkinNotesBtn{display:none!important}';document.head.appendChild(s);}
+document.querySelectorAll('[aria-label="Text size"]').forEach(function(g,i){if(i>0)g.remove();});
+document.querySelectorAll('button[aria-label="My Notes"]').forEach(function(b,i){if(i>0)b.remove();});
+var main=document.querySelector('main'),h1=main&&main.querySelector('h1'),ch=main&&main.querySelector('[aria-label="Six chapters"]');if(main&&h1&&ch){var hero=h1;while(hero.parentElement&&hero.parentElement!==main)hero=hero.parentElement;if(main.firstElementChild!==hero)main.insertBefore(hero,main.firstElementChild);if(ch.previousElementSibling!==hero&&hero.nextSibling)main.insertBefore(ch,hero.nextSibling);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,800);})();
