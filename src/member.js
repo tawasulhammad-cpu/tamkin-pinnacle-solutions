@@ -1,5 +1,5 @@
 const TRI = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpolygon points='30,55 60,55 45,25' fill='%235b1220' fill-opacity='.10'/%3E%3Cpolygon points='150,90 185,90 167,58' fill='%236b7280' fill-opacity='.15'/%3E%3Cpolygon points='205,185 225,185 215,166' fill='%23c9a227' fill-opacity='.50'/%3E%3Cpolygon points='80,200 105,200 92,176' fill='%236b7280' fill-opacity='.11'/%3E%3Cpolygon points='210,35 228,35 219,18' fill='%23c9a227' fill-opacity='.40'/%3E%3C/svg%3E\")";
-export function gateHtml(user){
+const ACCESS=`<script src="https://tamkinpinnacle.online/font.js"></script><script>(function(){var u='/member/api/activity/heartbeat';function p(f){if(!f&&document.visibilityState!=='visible')return;try{fetch(u,{method:'POST',credentials:'include',keepalive:true}).catch(function(){});}catch(e){}}p(false);setInterval(function(){p(false);},30000);document.addEventListener('visibilitychange',function(){p(true);});window.addEventListener('pagehide',function(){try{if(navigator.sendBeacon)navigator.sendBeacon(u);else p(true);}catch(e){}});})();</script>`; export function gateHtml(user){
 return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TAMKIN — Private Presentation</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#27272a;background-color:#f4f4f5;background-image:${TRI},linear-gradient(115deg,#f4f4f5,#e5e7eb 55%,#5f122b 135%);background-size:240px 240px,100% 100%;min-height:100vh;padding:28px 18px}
 .wrap{max-width:1120px;margin:0 auto}.brand{text-align:center;margin-bottom:18px}.brand img{max-height:72px;background:#fff;border:1px solid #c9a227;border-radius:14px;padding:8px 16px}.brand div{letter-spacing:.22em;font-size:12px;color:#8a6d14;margin-top:8px;font-family:Arial,sans-serif}
@@ -15,10 +15,10 @@ h1,h2{color:#741634;margin:0 0 16px;line-height:1.15}h1{font-size:32px}h2{font-s
 var ack=document.getElementById('ack'),btn=document.getElementById('proceed');ack.addEventListener('change',function(){btn.disabled=!ack.checked;});
 document.getElementById('gateForm').addEventListener('submit',async function(e){e.preventDefault();if(!ack.checked)return;btn.disabled=true;btn.textContent='Proceeding…';try{var r=await fetch('/member/acknowledge',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({agree:true})});if(!r.ok)throw new Error('Could not record acknowledgement.');location.assign('/member/');}catch(err){document.getElementById('msg').textContent=err.message;btn.disabled=false;btn.textContent='Proceed to Private Presentation';}});
 document.getElementById('signout').addEventListener('click',async function(){try{await fetch('/logout',{method:'POST',credentials:'include'});}catch(e){}location.assign('https://tamkinpinnacle.online/login.html');});
-</script></body></html>`;
+</script>${ACCESS}</body></html>`;
 }
 export function toolsHtml(){
-return `<style>
+return ACCESS+`<style>
 a[aria-label^="Chat on WhatsApp"]{left:18px!important;right:auto!important;bottom:18px!important;z-index:9997!important}@media(max-width:820px){a[aria-label^="Chat on WhatsApp"]{left:12px!important;bottom:12px!important;max-width:62vw}}#tamkinTools{position:fixed;right:0;top:34%;z-index:9998;display:flex;flex-direction:column;gap:6px;font-family:Arial,sans-serif}
 #tamkinTools button{writing-mode:vertical-rl;background:#741634;color:#fff;border:1px solid #c9a227;border-right:0;border-radius:10px 0 0 10px;padding:14px 8px;cursor:pointer;font-size:13px;letter-spacing:.04em}
 #tamkinPanel{position:fixed;right:0;top:0;height:100dvh;width:min(400px,92vw);background:#fff;z-index:9999;box-shadow:-18px 0 50px rgba(0,0,0,.25);border-left:3px solid #c9a227;padding:22px;overflow:auto;font-family:Arial,sans-serif;color:#27272a;transform:translateX(105%);transition:transform .25s}
