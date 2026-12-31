@@ -887,3 +887,8 @@ document.querySelectorAll('body > div,body > aside,body > section').forEach(func
 var seen={},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,nodes=[];while(n=w.nextNode())nodes.push(n);nodes.forEach(function(t){var k=t.nodeValue.trim();if(k==='TAMKIN Pinnacle Solutions — protected content')t.nodeValue='';if(k==='Diagrams D1-D12')t.nodeValue='Diagrams';if(/^Chapter \d+ - .*\(section \d+\)$/.test(k)){if(seen[k])t.nodeValue='';seen[k]=1;}});
 document.body.style.setProperty('padding-bottom','90px','important');document.body.style.setProperty('min-height','0','important');var m=document.querySelector('main');if(m){m.style.setProperty('min-height','0','important');m.style.setProperty('margin-bottom','0','important');}}
 [0,600,1800,4000,7000].forEach(function(t){setTimeout(fix,t);});document.addEventListener('click',function(){setTimeout(fix,300);},true);})();
+
+/* Final71 closed panel off-canvas, content above overlays. */
+(function(){function fix(){var p=document.getElementById('tamkinPanel');if(p&&!p.classList.contains('open')){p.style.setProperty('transform','translateX(105%)','important');p.style.setProperty('visibility','hidden','important');}
+document.querySelectorAll('body > header,body > nav,body > main,body > footer').forEach(function(el){el.style.setProperty('position','relative','important');el.style.setProperty('z-index','1','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}
+[0,300,1000,2500,5000,8000].forEach(function(t){setTimeout(fix,t);});})();
