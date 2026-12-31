@@ -546,3 +546,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){function fix(){if(!document.getElementById('tamkinFinal17')){var s=document.createElement('style');s.id='tamkinFinal17';s.textContent='#tamkinTools{top:344px!important}';document.head.appendChild(s);}
 document.querySelectorAll('main section,main div,body>div,body>section').forEach(function(el){var r=el.getBoundingClientRect();var txt=(el.innerText||'').trim();if(r.height>900&&txt.length<40&&!el.querySelector('img,svg,canvas,iframe')){el.style.setProperty('display','none','important');}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,4000);})();
+
+/* Final18 force section visibility, static flow, rail separation via inline style. */
+(function(){function fix(){if(!document.getElementById('tamkinFinal18')){var s=document.createElement('style');s.id='tamkinFinal18';s.textContent='main section,main article,main div{visibility:visible!important;opacity:1!important;transform:none!important}main section{position:static!important}';document.head.appendChild(s);}
+var tools=document.getElementById('tamkinTools');if(tools)tools.style.setProperty('top','360px','important');
+document.querySelectorAll('main section,main article').forEach(function(el){el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
