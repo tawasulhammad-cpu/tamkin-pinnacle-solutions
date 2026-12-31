@@ -700,3 +700,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Final40 remove computed svg backgrounds and large decorative media outside content. */
 (function(){function fix(){document.querySelectorAll('*').forEach(function(el){if(el===document.body)return;var bg=getComputedStyle(el).backgroundImage;if(bg&&bg.indexOf('data:image/svg')>-1)el.style.setProperty('background-image','none','important');});document.querySelectorAll('img,canvas,svg').forEach(function(el){if(el.closest('main,header,nav,footer,button,a'))return;var r=el.getBoundingClientRect();if(r.width>300&&r.height>200)el.style.setProperty('display','none','important');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,500);})();
+
+/* Final41 hide any element holding many decorative polygons and no text. */
+(function(){function fix(){document.querySelectorAll('div,svg,section,aside,span').forEach(function(el){if(el.closest('main')&&el.tagName!=='DIV')return;var p=el.querySelectorAll('polygon,path');if(p.length>15&&!el.textContent.trim())el.style.setProperty('display','none','important');});document.querySelectorAll('polygon').forEach(function(p){var s=p.closest('svg');if(s&&s.querySelectorAll('polygon').length>15&&!s.textContent.trim())s.style.setProperty('display','none','important');});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,500);})();
