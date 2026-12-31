@@ -397,3 +397,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(n){if(!bad.test(n.nodeValue))return;var t=n.nodeValue.replace(/GitHub/gi,'document library').replace(/TODO:?/gi,'').replace(/placeholder/gi,'').replace(/internal design steps?/gi,'').replace(/implementation steps?/gi,'').replace(/QA process/gi,'quality review').replace(/audit process/gi,'review').replace(/\bprompt\b/gi,'request').replace(/Cloudflare Worker/gi,'website service').replace(/browser agent|AI agent/gi,'assistant');n.nodeValue=t;});
  document.querySelectorAll('p,li,span,div').forEach(function(el){if(el.children.length>2)return;var t=(el.textContent||'').trim();if(t.length<160&&/^(internal|planning|implementation|design step|todo|placeholder)/i.test(t))el.style.display='none';});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,1000);setInterval(fix,5000);})();
+
+/* Viewer Back/history: restore exact section and scroll. */
+(function(){var saved=null;
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-doc-path],a[href*="#document="]');if(a){saved={y:scrollY,hash:location.hash};try{sessionStorage.setItem('tamkinDocReturn',JSON.stringify(saved));}catch(err){}setTimeout(function(){history.pushState({tamkinDoc:1},'',location.href);},50);}
+ if(e.target.id==='tdvBack'){var s=saved;try{s=JSON.parse(sessionStorage.getItem('tamkinDocReturn')||'null')||s;}catch(err){}setTimeout(function(){if(s){if(s.hash)history.replaceState(null,'',s.hash);scrollTo({top:s.y,behavior:'auto'});}},80);}},true);
+addEventListener('popstate',function(){var o=document.getElementById('tamkinDocViewer');if(o&&o.style.display!=='none'){var b=o.querySelector('#tdvBack');if(b)b.click();}});
+})();
