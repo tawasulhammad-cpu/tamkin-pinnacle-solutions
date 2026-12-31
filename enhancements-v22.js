@@ -419,3 +419,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Workbook layout: full words visible, no grey wash or left slide. */
 (function(){function fix(){document.querySelectorAll('h1,h2,h3').forEach(function(h){if(/workbook/i.test(h.textContent)){var box=h.closest('section,article,div');if(box){box.style.cssText+=';background:linear-gradient(160deg,#fff8ea,#f1e4c8)!important;color:#2f2f33!important;overflow:visible!important;transform:none!important;margin-left:auto!important;margin-right:auto!important;max-width:1100px!important;width:100%!important;box-sizing:border-box!important';box.querySelectorAll('*').forEach(function(el){el.style.maxWidth='100%';el.style.overflowWrap='anywhere';el.style.whiteSpace='normal';el.style.transform='none';if(el.tagName==='TABLE'){el.style.display='table';el.style.width='100%';el.style.tableLayout='auto';}});}}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,1000);})();
+
+/* No Ask in Founder/My Vision/Concept Developer. */
+(function(){function fix(){document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){if(/founder|my vision|concept developer/i.test(h.textContent)){var box=h.closest('section,article,div');if(box)box.querySelectorAll('button,a').forEach(function(el){if(/ask/i.test(el.textContent||el.getAttribute('aria-label')||''))el.remove();});}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,1000);setInterval(fix,5000);})();
+
+/* View résumé label; viewer Back below progress, not obscured. */
+(function(){function fix(){document.querySelectorAll('a,button').forEach(function(el){var href=el.getAttribute('href')||'',label=el.getAttribute('aria-label')||el.title||'';if(/resume|résumé|cv/i.test(href+' '+label)&&!(el.textContent||'').trim()){el.textContent='View résumé';el.title='View résumé';el.setAttribute('aria-label','View résumé');}});
+ var prog=document.getElementById('tamkinProgress');if(prog)prog.style.zIndex='99990';var viewer=document.getElementById('tamkinDocViewer');if(viewer){viewer.style.zIndex='100000';viewer.style.paddingTop='64px';}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,1000);setInterval(fix,4000);})();
