@@ -615,3 +615,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ].join('');document.head.appendChild(s);}
 document.querySelectorAll('button,a').forEach(function(el){if((el.textContent||'').trim()==='Sign out'){el.style.cssText+=';background:#fffdf8!important;color:#4a1020!important;border:1px solid #c9a227!important;border-radius:999px!important;padding:8px 16px!important;font-weight:700!important;opacity:1!important';}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,1000);})();
+
+/* Final27 canonical chapter/section mapping, no extra or duplicate sections. */
+(function(){var ranges=[[1,5],[6,9],[10,14],[15,17],[18,19],[20,22]];var names=['Chapter 01 - Understanding the Need','Chapter 02 - The TAMKIN Concept','Chapter 03 - How the Model Works','Chapter 04 - Governance and Accountability','Chapter 05 - Feasibility and Development','Chapter 06 - Evidence and Engagement'];
+function chapterFor(n){for(var i=0;i<ranges.length;i++)if(n>=ranges[i][0]&&n<=ranges[i][1])return i;return -1;}
+function fix(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(function(node){var m=node.nodeValue.match(/Chapter\s*0?\d+\s*-[^(]*\(section\s*(\d+)\)/i);if(m){var c=chapterFor(parseInt(m[1],10));if(c>=0)node.nodeValue=node.nodeValue.replace(/Chapter\s*0?\d+\s*-[^(]*/i,names[c]+' ');}});
+var region=document.querySelector('[aria-label="Six chapters"]');if(region){var cards=region.querySelectorAll('article');cards.forEach(function(card,idx){card.querySelectorAll('a').forEach(function(a){var m=(a.textContent||'').trim().match(/^(\d{2})/);if(m){var n=parseInt(m[1],10);if(chapterFor(n)!==idx)a.remove();}});});}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,2000);})();
