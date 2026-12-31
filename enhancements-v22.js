@@ -493,3 +493,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  ns.forEach(function(n){var t=n.nodeValue,nt=t.replace(/Open Word/gi,'Open').replace(/Open Excel/gi,'Open').replace(/WORD\s*·\s*EDITABLE/gi,'').replace(/EXCEL\s*·\s*\d+\s*SHEETS/gi,'').replace(/\b\d+\s*sheets\b/gi,'').replace(/Download Résumé \(Word\)/gi,'Download Résumé').replace(/workbook \(Excel\)/gi,'workbook').replace(/\bWORD\b|\bEXCEL\b/g,'');if(nt!==t)n.nodeValue=nt.replace(/\s{2,}/g,' ');});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setInterval(fix,3000);})();
+
+/* Ask/Listen/Bookmark graphics only everywhere. */
+(function(){function fix(){document.querySelectorAll('button,a').forEach(function(el){var label=el.getAttribute('aria-label')||el.title||el.textContent||'';var icon=/listen/i.test(label)?'\uD83C\uDFA7':/bookmark/i.test(label)?'\uD83D\uDD16':/ask/i.test(label)?'?':null;if(!icon)return;var name=/listen/i.test(label)?'Listen':/bookmark/i.test(label)?'Bookmark':'Ask';el.textContent=icon;el.title=name;el.setAttribute('aria-label',name);el.style.cssText+=';width:32px;height:32px;min-width:32px;padding:0;border-radius:50%;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center';});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setInterval(fix,3000);})();
