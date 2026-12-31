@@ -466,3 +466,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  document.querySelectorAll('#tamkinTools a,#tamkinTools button,nav[aria-label="Member tools"] a,nav[aria-label="Member tools"] button').forEach(function(el){var label=el.getAttribute('aria-label')||el.title||(el.textContent||'').replace(/^[^A-Za-z]+/,'').trim();if(!label)return;el.title=label;el.setAttribute('aria-label',label);el.style.fontSize='0';el.style.lineHeight='1';var icon=el.querySelector('span[aria-hidden="true"]');if(icon){icon.style.fontSize='20px';icon.style.lineHeight='1';}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setTimeout(fix,2300);setInterval(fix,3000);})();
+
+/* Remove file size/type info; Ask only ? beside headlines. */
+(function(){function fix(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){var t=n.nodeValue,nt=t.replace(/\s*·\s*(PDF|DOCX|XLSX|Word|Excel|PNG|JPG|JPEG|SVG)(\s*·\s*[^·\n]+)?/gi,'').replace(/\b\d+(\.\d+)?\s*(KB|MB|GB)\b/gi,'').replace(/\b\d+\s+PAGES?\b/gi,'').replace(/\b(PDF|DOCX|XLSX)\b\s*·?/g,'');if(nt!==t)n.nodeValue=nt.replace(/\s{2,}/g,' ');});
+ var heads=[].slice.call(document.querySelectorAll('h1,h2,h3,h4'));
+ var founder=heads.find(function(h){return/the thinking behind tamkin/i.test(h.textContent);});
+ var neuron=heads.find(function(h){return/the whole proposal in one picture/i.test(h.textContent);});
+ document.querySelectorAll('button,a').forEach(function(el){if(!/ask/i.test(el.textContent||el.getAttribute('aria-label')||''))return;
+  if(founder&&neuron&&(founder.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)&&(el.compareDocumentPosition(neuron)&Node.DOCUMENT_POSITION_FOLLOWING)){el.remove();return;}
+  var art=el.closest('article');var sec=el.closest('section');var head=sec?sec.querySelector('h1,h2'):null;
+  if(art&&head&&!art.contains(head)){el.remove();return;}
+  el.textContent='?';el.title='Ask';el.setAttribute('aria-label','Ask');el.style.cssText+=';width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,900);setInterval(fix,3000);})();
