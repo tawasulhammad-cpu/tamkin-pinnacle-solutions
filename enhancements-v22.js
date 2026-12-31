@@ -552,3 +552,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var tools=document.getElementById('tamkinTools');if(tools)tools.style.setProperty('top','360px','important');
 document.querySelectorAll('main section,main article').forEach(function(el){el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
+
+/* Final19 progress graphics, guided overlap, skip inset. */
+(function(){function fix(){var r=document.querySelector('button[aria-label="Reset reading progress to top"]');if(r){r.textContent='\u21BA';r.title='Reset to top (0%)';r.style.cssText+=';width:40px!important;height:40px!important;padding:0!important;font-size:18px!important';}
+var c=document.querySelector('button[aria-label="Complete reading, go to end"]');if(c){c.textContent='\u2713';c.title='Complete reading (end)';c.style.cssText+=';width:40px!important;height:40px!important;padding:0!important;font-size:18px!important';}
+var tools=document.getElementById('tamkinTools');if(tools)tools.style.setProperty('top','380px','important');
+if(!document.getElementById('tamkinFinal19')){var s=document.createElement('style');s.id='tamkinFinal19';s.textContent='body{padding-top:132px!important}';document.head.appendChild(s);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setInterval(fix,3000);})();
