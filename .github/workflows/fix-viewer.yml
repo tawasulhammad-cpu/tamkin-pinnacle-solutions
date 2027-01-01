@@ -1,0 +1,30 @@
+name: Fix view-only viewer syntax
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix ternary spacing and syntax-check viewer scripts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in list(Path('.').glob('enhancements-v2*.js')) + [Path('tools/protect_documents.py')]:
+              s = p.read_text()
+              s2 = s.replace("==='+'?.25:-.25", "==='+' ? .25 : -.25")
+              if s2 != s:
+                  p.write_text(s2)
+                  print('fixed', p)
+          PY
+          for f in enhancements-v22.js enhancements-v23.js enhancements-v24.js; do node --check "$f" && echo "syntax OK $f"; done
+          grep -c TAMKIN_VIEW_ONLY_V25 enhancements-v22.js enhancements-v23.js enhancements-v24.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enhancements-v22.js enhancements-v23.js enhancements-v24.js tools/protect_documents.py
+          git diff --cached --quiet || git commit -m "Fix view-only viewer zoom ternary syntax"
+          git push
