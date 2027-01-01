@@ -18,7 +18,7 @@ document.getElementById('signout').addEventListener('click',async function(){try
 </script>${ACCESS}</body></html>`;
 }
 export function toolsHtml(includeAccess=true){
-return (includeAccess?ACCESS:FONT)+`<script src="https://tamkinpinnacle.online/enhancements-v23.js?v=24"></script><script src="https://tamkinpinnacle.online/enhancements-v24.js?v=253"></script><style>
+return (includeAccess?ACCESS:FONT)+`<script src="https://tamkinpinnacle.online/enhancements-v23.js?v=24"></script><script src="https://tamkinpinnacle.online/enhancements-v24.js?v=254"></script><style>
 a[aria-label^="Chat on WhatsApp"]{left:18px!important;right:auto!important;bottom:18px!important;z-index:9997!important}@media(max-width:820px){a[aria-label^="Chat on WhatsApp"]{left:12px!important;bottom:12px!important;max-width:62vw}}#tamkinTools{position:fixed;right:0;top:34%;z-index:9998;display:flex;flex-direction:column;gap:6px;font-family:Arial,sans-serif}
 html{visibility:visible;opacity:1;background:#f7f0e3}button[aria-label="Back to top"]{display:none!important}#tamkinTools button{writing-mode:vertical-rl;background:#741634;color:#fff;border:1px solid #c9a227;border-right:0;border-radius:10px 0 0 10px;padding:14px 8px;cursor:pointer;font-size:13px;letter-spacing:.04em}
 #tamkinPanel{position:fixed;right:0;top:0;height:100dvh;width:min(400px,92vw);background:#fff;z-index:9999;box-shadow:-18px 0 50px rgba(0,0,0,.25);border-left:3px solid #c9a227;padding:22px;overflow:auto;font-family:Arial,sans-serif;color:#27272a;transform:translateX(105%);transition:transform .25s}
