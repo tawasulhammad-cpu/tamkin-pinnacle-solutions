@@ -114,3 +114,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [600,1600,3000].forEach(function(d){setTimeout(function(){fix();restore();},d);});setInterval(function(){fix();show();},1000);})();
 
 ;(function(){function b(){document.querySelectorAll('span,li,p,div').forEach(function(e){if(e.children.length)return;var t=e.textContent.trim();if(/^(word|excel)\b/i.test(t))e.textContent=t.replace(/^(word|excel)/i,'PDF');else if(/^editable$/i.test(t)||/^working sheet$/i.test(t))e.textContent='VIEW ONLY';});}setInterval(b,700);b();})();
+
+;(function(){setInterval(function(){var s=document.querySelector('[aria-label="Reading progress"]');if(!s)return;document.querySelectorAll('div,span,output').forEach(function(e){if(!e.children.length&&/^\d+%$/.test(e.textContent.trim()))e.textContent=s.value+'%';});},500);})();
