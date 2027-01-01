@@ -1,0 +1,41 @@
+name: Register canvas viewer first
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepend module to enhancements and disable old inline viewer match
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('enhancements-v24.js').read_text()
+          module = src[src.index('/* TAMKIN_VIEW_ONLY_V25'):].strip()
+          for name in ['enhancements-v22.js', 'enhancements-v23.js', 'enhancements-v24.js']:
+              p = Path(name)
+              s = p.read_text()
+              s = s.replace(module, '').strip()
+              p.write_text(module + '\n' + s + '\n')
+              print('prepended', name)
+          member = Path('src/member.js')
+          s = member.read_text()
+          i = s.index('tamkinDocViewer74')
+          j = s.find('/docs/copies/', i)
+          if j > -1:
+              s = s[:j] + '/docs/copies-viewonly-disabled/' + s[j+len('/docs/copies/'):]
+              print('disabled inline viewer match at', j)
+          s = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270101-viewonly2', s)
+          member.write_text(s)
+          PY
+          for f in enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js; do node --check "$f" && echo "syntax OK $f"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js
+          git diff --cached --quiet || git commit -m "Register canvas view-only viewer before legacy PDF viewers"
+          git push
