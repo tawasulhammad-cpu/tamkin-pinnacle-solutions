@@ -2,3 +2,4 @@
 
 ;(function(){if(window.__tamkinV23)return;window.__tamkinV23=1;s=document.createElement('script');s.src='https://tamkinpinnacle.online/enhancements-v23.js';document.head.appendChild(s);})();
 
+;(function(){if(window.__tamkinV24)return;window.__tamkinV24=1;t=document.createElement('script');t.src='https://tamkinpinnacle.online/enhancements-v24.js';docum
