@@ -1,0 +1,61 @@
+name: Image-only view-only documents
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  imageonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Render page images, session endpoint, block raw PDFs
+        run: |
+          python3 - <<'PY'
+          import json, re, shutil, subprocess
+          from pathlib import Path
+          docs = Path('docs'); pages_root = docs / 'pages'
+          if pages_root.exists(): shutil.rmtree(pages_root)
+          manifest = {}
+          for pdf in sorted(docs.rglob('*.pdf')):
+              rel = pdf.relative_to(docs)
+              outdir = pages_root / rel.parent / rel.stem
+              outdir.mkdir(parents=True, exist_ok=True)
+              subprocess.run(['pdftoppm','-jpeg','-r','120','-jpegopt','quality=72',str(pdf),str(outdir/'p')], check=True)
+              imgs = sorted(outdir.glob('p-*.jpg'), key=lambda x: int(x.stem.split('-')[-1]))
+              for i, img in enumerate(imgs, 1):
+                  img.rename(outdir / ('page-%03d.jpg' % i))
+              manifest['/docs/' + str(rel)] = {'prefix': '/docs/pages/' + str(rel.parent) + '/' + rel.stem + '/', 'pages': len(imgs)}
+              print(rel, len(imgs), 'pages')
+          (pages_root / 'manifest.json').write_text(json.dumps(manifest))
+          print('documents', len(manifest), 'total pages', sum(v['pages'] for v in manifest.values()))
+          RENDER = '''function render(){var box=document.querySelector('#tamkin-v25 .pages');if(!box)return;box.textContent='Loading view-only document...';var path=new URL(currentUrl,location.href).pathname;var headers={'X-Tamkin-Viewer':'canvas-v25'};fetch('/api/viewer-session',{credentials:'same-origin',headers:headers}).then(function(r){if(!r.ok)throw 0;return fetch('/docs/pages/manifest.json',{credentials:'same-origin',headers:headers});}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){var info=m[path];if(!info)throw 0;box.innerHTML='';var chain=Promise.resolve();for(var n=1;n<=info.pages;n++){(function(num){chain=chain.then(function(){return fetch(info.prefix+'page-'+String(num).padStart(3,'0')+'.jpg',{credentials:'same-origin',headers:headers}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(blob){return new Promise(function(resolve){var img=new Image();var u=URL.createObjectURL(blob);img.onload=function(){var c=document.createElement('canvas');var scale=zoom/1.35;c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.setAttribute('aria-label','Page '+num+' of '+info.pages);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);box.appendChild(c);resolve();};img.onerror=function(){URL.revokeObjectURL(u);resolve();};img.src=u;});});});})(n);}return chain;}).catch(function(){box.textContent='This document could not be displayed in the view-only viewer.';});}'''
+          for name in ['enhancements-v22.js','enhancements-v23.js','enhancements-v24.js','src/member.js']:
+              p = Path(name); s = p.read_text()
+              s2 = re.sub(r"function render\(\).*?(?=\n  window\.addEventListener\('click')", RENDER, s, count=1, flags=re.S)
+              if s2 == s: print('WARN render not replaced', name)
+              p.write_text(s2); print('render patched', name)
+          member = Path('src/member.js'); s = member.read_text()
+          s = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270101-viewonly4', s)
+          member.write_text(s)
+          worker = Path('src/worker.js'); s = worker.read_text()
+          start = s.find("if((url.pathname.startsWith('/docs/')")
+          end = s.find('});}', start)
+          assert start > -1 and end > start, 'guard not found'
+          NEW = "if(url.pathname==='/api/viewer-session'){const t=crypto.randomUUID()+crypto.randomUUID();await env.TOKENS.put('viewer_session_'+t,'1',{expirationTtl:1800});return new Response(JSON.stringify({ok:true}),{headers:{'content-type':'application/json','cache-control':'no-store','set-cookie':'tamkin_viewer_session='+t+'; Path=/; Max-Age=1800; HttpOnly; Secure; SameSite=Strict'}});}"
+          NEW += "if((url.pathname.startsWith('/docs/')||url.pathname.startsWith('/member/downloads/'))&&/\\.(pdf|xlsx|docx|csv)$/i.test(url.pathname)){return new Response('View-only document. Raw files are not served. Open it from the Document Centre at https://tamkinpinnacle.online/member/#documents',{status:403,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});}"
+          NEW += "if(url.pathname.startsWith('/docs/pages/')){const c=req.headers.get('cookie')||'';const mm=c.match(/tamkin_viewer_session=([A-Za-z0-9-]+)/);const ok=mm&&req.headers.get('x-tamkin-viewer')==='canvas-v25'&&await env.TOKENS.get('viewer_session_'+mm[1]);if(!ok){return new Response('View-only document. A viewer session is required.',{status:403,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});}}"
+          worker.write_text(s[:start] + NEW + s[end+4:])
+          print('worker session + block installed')
+          PY
+          for f in enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js; do node --check "$f" && echo "syntax OK $f"; done
+          du -sh docs/pages; find docs/pages -name '*.jpg' | wc -l
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/pages enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js
+          git diff --cached --quiet || git commit -m "Serve documents as session-only canvas page images; block raw PDF access"
+          git push
