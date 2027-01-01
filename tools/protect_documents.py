@@ -70,7 +70,7 @@ JS = r'''
   document.addEventListener('click',function(e){var link=e.target.closest&&e.target.closest('a[href*=".pdf"]');var btn=e.target.closest&&e.target.closest('[data-doc-view]');var card=e.target.closest&&e.target.closest('.doc-card');var url=link?link.href:(card&&card.querySelector('a[href*=".pdf"]')?card.querySelector('a[href*=".pdf"]').href:'');if(!url||(!link&&!btn))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var title=(card&&card.querySelector('h3')?card.querySelector('h3').textContent.trim():'Document');openViewer(url,title);},true);
 })();
 '''
-for name in ["enhancements-v24.js"]:
+for name in ["enhancements-v24.js", "enhancements-v23.js", "enhancements-v22.js"]:
     p = ROOT / name
     if p.exists():
         s = p.read_text()
