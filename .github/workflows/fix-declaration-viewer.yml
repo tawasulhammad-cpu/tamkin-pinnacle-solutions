@@ -1,0 +1,56 @@
+name: Fix Declaration viewer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fix-declaration-viewer.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch viewer
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          def patch(path, required):
+              p=pathlib.Path(path)
+              if not p.exists(): return
+              s=p.read_text(); orig=s
+              s=s.replace("info.prefix+'page-'", "info.prefix+'/page-'")
+              s=s.replace('return new Promise(function(res){setTimeout(res,4000)});','return null;')
+              old='var info=m[path];if(!info)throw 0;'
+              new="var info=m[path]||m[path.replace('/docs/masters/','/docs/master/')]||m[path.replace('/docs/master/','/docs/masters/')];if(!info){var bn=path.split('/').pop();for(var k in m){if(k.split('/').pop()===bn){info=m[k];break;}}}if(!info)throw 0;"
+              s=s.replace(old,new)
+              old2=".then(function(r){if(!r.ok)throw 0;return r.json();})"
+              new2=".then(function(r){if(r.ok)return r.json();return fetch('/member/viewer-session',{credentials:'same-origin',headers:headers}).then(function(){return fetch('/docs/pages/manifest.json',{credentials:'same-origin',headers:headers});}).then(function(r2){if(!r2.ok)throw 0;return r2.json();});})"
+              if old2 in s and 'r2.json' not in s: s=s.replace(old2,new2,1)
+              s=s.replace('zoom-.2);render();','zoom-.2);applyZoom();')
+              s=s.replace('zoom+.2);render();','zoom+.2);applyZoom();')
+              helper="function applyZoom(){var box=document.getElementById('tamkin-v25-pages');if(!box)return;var fit=Math.max(280,Math.min(box.clientWidth-24,920));var disp=Math.round(fit*(zoom/1.35));box.querySelectorAll('canvas').forEach(function(c){c.style.width=Math.min(c.width,disp)+'px';c.style.maxWidth='none';c.style.height='auto';c.style.imageRendering='auto';});}function dedupeDeclaration(){var seen=[];document.querySelectorAll('a[href*=\"declaration-of-neutrality\"]').forEach(function(a){var box=a;while(box.parentElement&&box.parentElement.querySelectorAll('a[href*=\"declaration-of-neutrality\"]').length<2)box=box.parentElement;box=box.parentElement||box;if(seen.indexOf(box)>-1){a.remove();}else{seen.push(box);}});}setInterval(dedupeDeclaration,500);"
+              if 'function applyZoom()' not in s and 'function openViewer(url,title){' in s:
+                  s=s.replace('function openViewer(url,title){',helper+'function openViewer(url,title){',1)
+              if required:
+                  assert "info.prefix+'/page-'" in s
+                  assert 'setTimeout(res,4000)' not in s
+                  assert 'function dedupeDeclaration()' in s
+                  assert 'applyZoom();' in s
+              if s!=orig:
+                  p.write_text(s); print('patched',path)
+          patch('enhancements-v24.js',True)
+          patch('.github/workflows/image-only-viewer.yml',False)
+          p=pathlib.Path('src/member.js')
+          if p.exists():
+              s=p.read_text()
+              s2=re.sub(r'enhancements-v24\.js\?v=[^"\' ]+','enhancements-v24.js?v=20270102-declaration-fix1',s)
+              if s2!=s: p.write_text(s2); print('cache-busted')
+          PY
+          node --check enhancements-v24.js
+      - name: Commit fix
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add enhancements-v24.js src/member.js .github/workflows/image-only-viewer.yml || true
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Fix Declaration viewer mapping, session, zoom and duplicate View links'; git push; fi
