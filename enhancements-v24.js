@@ -26,7 +26,7 @@
   }
   function pdfSibling(a) {
     var n = a;
-    for (var i = 0; i < 5 && n; i++) {
+    for (var i = 0; i < 2 && n; i++) {
       n = n.parentElement;
       if (!n) break;
       var p = n.querySelector('a[href$=".pdf"],a[href*=".pdf?"]');
