@@ -20,21 +20,18 @@ jobs:
               if not p.exists(): return
               s=p.read_text(); orig=s
               s=re.sub(r"info\.prefix\s*\+\s*['\"]-?/?page-['\"]", "info.prefix+'/page-'", s)
-              s=re.sub(r'return new Promise\(function\(res\)\{setTimeout\(res,\d+\)\}\);','return null;',s)
+              s=re.sub(r'return new Promise\(function\(res\)\{setTimeout\(res,\d+\);?\}\);','return null;',s)
               s=re.sub(r'var info=m\[path\];if\(!info\)throw 0;', "var info=m[path]||m[path.replace('/docs/masters/','/docs/master/')]||m[path.replace('/docs/master/','/docs/masters/')];if(!info){var bn=path.split('/').pop();for(var k in m){if(k.split('/').pop()===bn){info=m[k];break;}}}if(!info)throw 0;", s)
               old2=".then(function(r){if(!r.ok)throw 0;return r.json();})"
               new2=".then(function(r){if(r.ok)return r.json();return fetch('/member/viewer-session',{credentials:'same-origin',headers:headers}).then(function(){return fetch('/docs/pages/manifest.json',{credentials:'same-origin',headers:headers});}).then(function(r2){if(!r2.ok)throw 0;return r2.json();});})"
               if old2 in s and 'r2.json' not in s: s=s.replace(old2,new2,1)
-              s=re.sub(r'(zoom[-+]\.2\);)render\(\);', r'\1applyZoom();', s)
+              s=s.replace("zoom+(b.dataset.z==='+' ? .25 : -.25)));render();", "zoom+(b.dataset.z==='+' ? .25 : -.25)));applyZoom();")
               helper="function applyZoom(){var box=document.getElementById('tamkin-v25-pages');if(!box)return;var fit=Math.max(280,Math.min(box.clientWidth-24,920));var disp=Math.round(fit*(zoom/1.35));box.querySelectorAll('canvas').forEach(function(c){c.style.width=Math.min(c.width,disp)+'px';c.style.maxWidth='none';c.style.height='auto';c.style.imageRendering='auto';});}function dedupeDeclaration(){var seen=[];document.querySelectorAll('a[href*=\"declaration-of-neutrality\"]').forEach(function(a){var box=a;while(box.parentElement&&box.parentElement.querySelectorAll('a[href*=\"declaration-of-neutrality\"]').length<2)box=box.parentElement;box=box.parentElement||box;if(seen.indexOf(box)>-1){a.remove();}else{seen.push(box);}});}setInterval(dedupeDeclaration,500);"
               if 'function applyZoom()' not in s:
                   s2,n=re.subn(r'function openViewer\([^)]*\)\{', lambda m: helper+m.group(0), s, count=1)
-                  print(path,'openViewer anchor',n)
-                  s=s2
+                  print(path,'openViewer anchor',n); s=s2
               checks={'page':"info.prefix+'/page-'" in s,'no_wait':'setTimeout(res,4000)' not in s,'dedupe':'function dedupeDeclaration()' in s,'zoom':'applyZoom();' in s}
               print(path,checks)
-              for token in ['info.prefix','openViewer','zoom-','zoom+','setTimeout(res']:
-                  i=s.find(token); print(token, repr(s[max(0,i-40):i+120]) if i>=0 else 'NOT FOUND')
               if required: assert all(checks.values()), checks
               if s!=orig:
                   p.write_text(s); print('patched',path)
