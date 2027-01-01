@@ -17,13 +17,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --all --tags
+          git fetch --all --tags; git fetch origin 7c3e5cea0a445cee14342a14e4ef683e1b5d3cd3
           mkdir -p /tmp/src docs/masters
           FILES="tamkin-declaration-of-neutrality-draft.docx tamkin-legal-claims-draft.docx tamkin-structural-operation-plan-draft.docx tamkin-risks-resolutions-draft.docx tamkin-supporting-details-draft.docx tamkin-operational-structure.xlsx tamkin-legalities.xlsx tamkin-neuron-map.xlsx"
           for f in $FILES; do
             found="$(find . -name "$f" -not -path './.git/*' | head -1)"
             if [ -n "$found" ]; then cp "$found" "/tmp/src/$f"; echo "worktree $f $found"; continue; fi
-            for c in $(git rev-list --all); do
+            for c in $(git rev-list --all FETCH_HEAD); do
               p="$(git ls-tree -r --name-only "$c" | grep -E "(^|/)$f$" | head -1 || true)"
               if [ -n "$p" ]; then git show "$c:$p" > "/tmp/src/$f"; echo "history $f $c $p"; break; fi
             done
