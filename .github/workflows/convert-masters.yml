@@ -1,0 +1,49 @@
+name: Convert masters to PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/convert-masters.yml'
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Find eight master sources in repo history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --all --tags
+          mkdir -p /tmp/src docs/masters
+          FILES="tamkin-declaration-of-neutrality-draft.docx tamkin-legal-claims-draft.docx tamkin-structural-operation-plan-draft.docx tamkin-risks-resolutions-draft.docx tamkin-supporting-details-draft.docx tamkin-operational-structure.xlsx tamkin-legalities.xlsx tamkin-neuron-map.xlsx"
+          for f in $FILES; do
+            found="$(find . -name "$f" -not -path './.git/*' | head -1)"
+            if [ -n "$found" ]; then cp "$found" "/tmp/src/$f"; echo "worktree $f $found"; continue; fi
+            for c in $(git rev-list --all); do
+              p="$(git ls-tree -r --name-only "$c" | grep -E "(^|/)$f$" | head -1 || true)"
+              if [ -n "$p" ]; then git show "$c:$p" > "/tmp/src/$f"; echo "history $f $c $p"; break; fi
+            done
+          done
+          ls -lh /tmp/src
+          for f in $FILES; do test -s "/tmp/src/$f" || { echo "MISSING $f"; exit 1; }; done
+      - name: Install LibreOffice
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-calc
+      - name: Convert to PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          soffice --headless --norestore --convert-to pdf --outdir docs/masters /tmp/src/*.docx /tmp/src/*.xlsx
+          ls -lh docs/masters
+          test "$(ls docs/masters/*.pdf | wc -l)" -eq 8
+      - name: Commit PDFs
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/masters
+          git diff --cached --quiet || git commit -m "Convert eight masters to view-only PDF"
+          git push
