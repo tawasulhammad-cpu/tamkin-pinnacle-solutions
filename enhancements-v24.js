@@ -52,7 +52,7 @@
           if (pdfSibling(a)) { a.remove(); return; }
         }
         if (/\.pdf(\?|#|$)/i.test(a.getAttribute('href') || '')) {
-          a.removeAttribute('target'); a.removeAttribute('download');
+          a.removeAttribute('target'); a.removeAttribute('download'); var mh=(a.getAttribute('href')||'').match(/tamkin-(declaration-of-neutrality-draft|legal-claims-draft|structural-operation-plan-draft|risks-resolutions-draft|supporting-details-draft|operational-structure|legalities|neuron-map)\.pdf/); if(mh)a.setAttribute('href','/docs/masters/tamkin-'+mh[1]+'.pdf');
           if (/^(open|download|view|read)/i.test(text)) a.textContent = 'View PDF';
           if (!a.dataset.tamkinV24) {
             a.dataset.tamkinV24 = '1';
