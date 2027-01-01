@@ -1,0 +1,14 @@
+name: Diagnose viewer session
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl session flow
+        run: |
+          H='X-Tamkin-Viewer: canvas-v25'
+          echo SESSION; curl -si -c /tmp/c.txt -H "$H" https://tamkinpinnacle.online/api/viewer-session | head -20
+          echo MANIFEST; curl -si -b /tmp/c.txt -H "$H" https://tamkinpinnacle.online/docs/pages/manifest.json | head -c 600; echo
+          echo IMAGE; curl -si -b /tmp/c.txt -H "$H" https://tamkinpinnacle.online/docs/pages/masters/tamkin-declaration-of-neutrality-draft/page-001.jpg -o /tmp/p.jpg -w '%{http_code} %{size_download} %{content_type}\n'; file /tmp/p.jpg; head -c 300 /tmp/p.jpg; echo
+          echo PAGES-REPO; ls docs/pages 2>/dev/null || echo no-local-checkout
