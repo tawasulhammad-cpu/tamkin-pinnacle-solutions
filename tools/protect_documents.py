@@ -17,7 +17,7 @@ def out(cmd):
     return subprocess.run(cmd, check=True, capture_output=True, text=True).stdout
 
 manifest = []
-pdfs = sorted(p for p in ROOT.rglob("*.pdf") if ".git" not in p.parts)
+pdfs = sorted(p for p in (ROOT / "docs").rglob("*.pdf") if ".git" not in p.parts)
 print(f"Found {len(pdfs)} PDFs")
 for pdf in pdfs:
     rel = str(pdf.relative_to(ROOT))
