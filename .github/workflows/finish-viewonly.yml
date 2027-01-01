@@ -1,0 +1,47 @@
+name: Finish view-only canvas viewer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Window-capture viewer, workbook mapping, direct PDF guard
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          files = ['enhancements-v22.js','enhancements-v23.js','enhancements-v24.js','src/member.js','tools/protect_documents.py']
+          for name in files:
+              p = Path(name); s = p.read_text(); orig = s
+              for ev in ['click','selectstart','contextmenu','dragstart','keydown']:
+                  s = s.replace("document.addEventListener('"+ev+"'", "window.addEventListener('"+ev+"'")
+              s = s.replace("document.addEventListener(type,function(e){if(editable", "window.addEventListener(type,function(e){if(editable")
+              s = s.replace("getDocument({url:currentUrl})", "getDocument({url:currentUrl,httpHeaders:{'X-Tamkin-Viewer':'canvas-v25'}})")
+              s = s.replace('a[href*=".pdf"]', 'a[href*=".pdf"],a[href*="docs.google.com"],a[href*="spreadsheets"],a[href*=".xlsx"]', 1)
+              s = s.replace('openViewer(url,title);', "if(url.indexOf('.pdf')<0){var t=(card?card.textContent:'')+title;url=t.indexOf('Legalities')>-1?'/docs/masters/tamkin-legalities-workbook.pdf':t.indexOf('Neuron')>-1?'/docs/masters/tamkin-neuron-map-workbook.pdf':'/docs/masters/tamkin-operational-structure-sheet.pdf';}openViewer(url,title);")
+              if s != orig:
+                  p.write_text(s); print('patched', name)
+          member = Path('src/member.js'); s = member.read_text()
+          s = s.replace('a[href*="/docs/copies/"]', 'a[href*="/docs/copies-viewonly-disabled/"]')
+          s = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270101-viewonly3', s)
+          member.write_text(s)
+          worker = Path('src/worker.js'); s = worker.read_text()
+          anchor = 'export default{async fetch(req,env){const url=new URL(req.url);'
+          guard = anchor + "if((url.pathname.startsWith('/docs/')||url.pathname.startsWith('/member/downloads/'))&&/\\.(pdf|xlsx|docx)$/i.test(url.pathname)&&req.headers.get('x-tamkin-viewer')!=='canvas-v25'){return new Response('View-only document. Open it from the Document Centre at https://tamkinpinnacle.online/member/#documents',{status:403,headers:{'content-type':'text/plain; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex'}});}"
+          if 'x-tamkin-viewer' not in s:
+              assert anchor in s
+              worker.write_text(s.replace(anchor, guard, 1)); print('worker guard added')
+          PY
+          for f in enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js; do node --check "$f" && echo "syntax OK $f"; done
+          grep -o "window.addEventListener('click'" enhancements-v22.js | head -1
+          grep -o "x-tamkin-viewer" src/worker.js | head -1
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js tools/protect_documents.py
+          git diff --cached --quiet || git commit -m "Canvas viewer wins clicks, workbook links to protected PDFs, direct PDF access blocked"
+          git push
