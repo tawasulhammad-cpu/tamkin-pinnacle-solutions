@@ -1,0 +1,37 @@
+name: Load canvas viewer before inline viewer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert view-only module ahead of the old inline PDF viewer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path('enhancements-v24.js').read_text()
+          module = src[src.index('/* TAMKIN_VIEW_ONLY_V25'):]
+          assert '`' not in module and '${' not in module
+          member = Path('src/member.js')
+          s = member.read_text()
+          if 'TAMKIN_VIEW_ONLY_V25' not in s:
+              i = s.index('tamkinDocViewer74')
+              j = s.rfind('<script>', 0, i)
+              assert j > -1
+              s = s[:j] + '<script>' + module + '</script>' + s[j:]
+              member.write_text(s)
+              print('inserted module at', j)
+          else:
+              print('already present')
+          PY
+          node --check src/member.js && echo 'member.js syntax OK'
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/member.js
+          git diff --cached --quiet || git commit -m "Load canvas view-only viewer before inline PDF viewer"
+          git push
