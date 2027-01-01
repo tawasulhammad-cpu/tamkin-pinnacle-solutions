@@ -31,7 +31,7 @@ r"'body': style('body',9.5,after=5), 'small': style('small',8,after=3), 'cell': 
 r"'cellh': style('cellh',7.8,bold=True,colour=colors.white,after=0), 'quote': style('quote',9.5,italic=True,colour=GREY,indent=12,after=5),",
 r"'code': style('code',7.5,after=5,indent=8), 'caption': style('caption',8,italic=True,colour=GREY,after=8)}",
 r"def humanise(token):",
-r"    token = token.strip().strip('`<>(),;:')",
+r"    token = token.strip().strip('`<>(),;:.[]')",
 r"    base = token.rsplit('/',1)[-1]",
 r"    base = re.sub(r'\.(md|markdown|svg|png|jpe?g|pdf|docx|xlsx|csv|ya?ml|json|html?)$','',base,flags=re.I)",
 r"    return base.replace('-',' ').replace('_',' ').strip()",
