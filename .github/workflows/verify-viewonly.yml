@@ -1,0 +1,56 @@
+name: Verify view-only live
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Playwright
+        run: pip install playwright && playwright install --with-deps chromium
+      - name: Verify live canvas, scramble, print, save, direct access
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          for url in ['https://tamkinpinnacle.online/docs/copies/tamkin-declaration-of-neutrality-draft.pdf','https://tamkinpinnacle.online/docs/masters/tamkin-legalities-workbook.pdf','https://tamkinpinnacle.online/docs/pages/copies/tamkin-declaration-of-neutrality-draft/page-001.jpg']:
+              try:
+                  with urllib.request.urlopen(url) as r: print('DIRECT', url, r.status)
+              except urllib.error.HTTPError as e: print('DIRECT', url, e.code, e.read()[:120])
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              b = pw.chromium.launch()
+              ctx = b.new_context(permissions=['clipboard-read','clipboard-write'])
+              page = ctx.new_page()
+              page.on('console', lambda m: print('CONSOLE', m.type, m.text[:300]))
+              page.on('pageerror', lambda e: print('PAGEERROR', str(e)[:500]))
+              page.goto('https://tamkinpinnacle.online/member/?verify=1#documents', wait_until='networkidle', timeout=60000)
+              print('guard', page.evaluate('window.__tamkinViewOnlyV25'))
+              print('scripts', page.evaluate("Array.from(document.scripts).map(s=>s.src).filter(Boolean)"))
+              print('zip buttons', page.evaluate("Array.from(document.querySelectorAll('button,a')).filter(e=>/download all|\\.zip/i.test(e.textContent)).map(e=>e.textContent.trim())"))
+              links = page.locator("a[href*='.pdf']")
+              print('pdf links', links.count())
+              for i in range(min(links.count(), 40)):
+                  href = links.nth(i).get_attribute('href')
+                  if href and 'declaration-of-neutrality' in href:
+                      print('clicking', href); links.nth(i).scroll_into_view_if_needed(); links.nth(i).click(); break
+              page.wait_for_timeout(8000)
+              print('canvas viewer', page.locator('#tamkin-v25').count(), 'canvases', page.locator('#tamkin-v25 canvas').count())
+              print('legacy iframes', page.locator("iframe[src*='.pdf']").count())
+              print('body tail', page.evaluate('document.body.innerText.slice(-500)'))
+              if page.locator('#tamkin-v25').count():
+                  box = page.locator('#tamkin-v25').bounding_box()
+                  page.mouse.move(box['x']+200, box['y']+200); page.mouse.down(); page.mouse.move(box['x']+600, box['y']+300); page.mouse.up()
+                  print('selection after drag', repr(page.evaluate('String(window.getSelection())')))
+                  page.keyboard.press('Control+c'); page.wait_for_timeout(500)
+                  print('clipboard after copy', repr(page.evaluate('navigator.clipboard.readText()')))
+                  page.mouse.click(box['x']+300, box['y']+300, button='right'); page.wait_for_timeout(500)
+                  print('context menu check done')
+                  page.keyboard.press('Control+p'); page.wait_for_timeout(500)
+                  print('viewer after ctrl+p', page.locator('#tamkin-v25').count())
+                  page.keyboard.press('Control+s'); page.wait_for_timeout(500)
+                  print('viewer after ctrl+s', page.locator('#tamkin-v25').count())
+              b.close()
+          PY
