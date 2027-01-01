@@ -10,6 +10,7 @@ routes = [
   { pattern = "tamkinpinnacle.online/logout", zone_name = "tamkinpinnacle.online" },
   { pattern = "tamkinpinnacle.online/admin/*", zone_name = "tamkinpinnacle.online" },
   { pattern = "tamkinpinnacle.online/push/*", zone_name = "tamkinpinnacle.online" },
+  { pattern = "tamkinpinnacle.online/docs/*", zone_name = "tamkinpinnacle.online" },
   { pattern = "www.tamkinpinnacle.online/member*", zone_name = "tamkinpinnacle.online" },
   { pattern = "www.tamkinpinnacle.online/login", zone_name = "tamkinpinnacle.online" },
   { pattern = "www.tamkinpinnacle.online/me", zone_name = "tamkinpinnacle.online" },
@@ -17,18 +18,7 @@ routes = [
   { pattern = "www.tamkinpinnacle.online/logout", zone_name = "tamkinpinnacle.online" },
   { pattern = "www.tamkinpinnacle.online/admin/*", zone_name = "tamkinpinnacle.online" },
   { pattern = "www.tamkinpinnacle.online/push/*", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.docx", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.doc", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.xlsx", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.xls", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.csv", zone_name = "tamkinpinnacle.online" },
-  { pattern = "tamkinpinnacle.online/*.zip", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.docx", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.doc", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.xlsx", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.xls", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.csv", zone_name = "tamkinpinnacle.online" },
-  { pattern = "www.tamkinpinnacle.online/*.zip", zone_name = "tamkinpinnacle.online" }
+  { pattern = "www.tamkinpinnacle.online/docs/*", zone_name = "tamkinpinnacle.online" }
 ]
 
 [[d1_databases]]
