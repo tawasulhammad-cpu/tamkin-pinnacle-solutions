@@ -1,0 +1,34 @@
+name: Fix viewer session route
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move session endpoint and remove download controls
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for name in ['enhancements-v22.js','enhancements-v23.js','enhancements-v24.js','src/member.js','src/worker.js']:
+              p=Path(name); s=p.read_text()
+              s=s.replace('/api/viewer-session','/member/viewer-session')
+              if 'tamkinNoDownload' not in s and name!='src/worker.js':
+                  s=s.replace("document.head.appendChild(style);", "document.head.appendChild(style);window.__tamkinNoDownload=setInterval(function(){document.querySelectorAll('button,a').forEach(function(e){if(/download all|\\.zip|view pdf/i.test(e.textContent||''))e.remove();});},500);",1)
+              p.write_text(s); print('patched',name)
+          member=Path('src/member.js'); s=member.read_text()
+          s=re.sub(r'enhancements-v2[234]\.js\?v=[^"\']+', lambda m: m.group(0).split('?')[0]+'?v=20270101-viewonly5', s)
+          member.write_text(s)
+          PY
+          for f in enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js; do node --check "$f" && echo "syntax OK $f"; done
+          grep -o "/member/viewer-session" src/worker.js enhancements-v24.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enhancements-v22.js enhancements-v23.js enhancements-v24.js src/member.js src/worker.js
+          git diff --cached --quiet || git commit -m "Viewer session under member route; remove download controls"
+          git push
