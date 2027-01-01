@@ -38,7 +38,7 @@ jobs:
               if s2 == s: print('WARN render not replaced', name)
               p.write_text(s2); print('render patched', name)
           member = Path('src/member.js'); s = member.read_text()
-          s = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270101-viewonly4', s)
+          s = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270102-viewonly5-300dpi', s)
           member.write_text(s)
           worker = Path('src/worker.js'); s = worker.read_text()
           start = s.find("if((url.pathname.startsWith('/docs/')")
