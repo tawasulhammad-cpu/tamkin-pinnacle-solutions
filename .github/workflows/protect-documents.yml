@@ -1,0 +1,36 @@
+name: Protect documents (view-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  protect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: sudo apt-get update && sudo apt-get install -y ghostscript qpdf poppler-utils
+      - name: Rasterize, encrypt and patch viewer
+        env:
+          PDF_OWNER_PASSWORD: ${{ secrets.PDF_OWNER_PASSWORD }}
+        run: |
+          sed -i 's/ROOT.rglob/(ROOT \/ "docs").rglob/' tools/protect_documents.py
+          python3 tools/protect_documents.py
+      - name: Verify no extractable text remains
+        run: |
+          fail=0
+          for f in $(find docs -name '*.pdf'); do
+            chars=$(pdftotext "$f" - | tr -d '[:space:]' | wc -c)
+            echo "$f extractable_text_chars=$chars"
+            qpdf --show-encryption "$f" | grep -Ei 'print|extract|modify' || true
+            if [ "$chars" -ne 0 ]; then fail=1; fi
+          done
+          exit $fail
+      - name: Commit protected documents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs enhancements-v24.js tools/protect_documents.py
+          git diff --cached --quiet || git commit -m "Make documents view-only: rasterize PDFs, encrypt permissions, canvas viewer with copy scramble"
+          git push
