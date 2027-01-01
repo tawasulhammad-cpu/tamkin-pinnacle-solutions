@@ -1,9 +1,6 @@
 name: Convert masters to PDF
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/convert-masters.yml'
 permissions:
   contents: write
 jobs:
