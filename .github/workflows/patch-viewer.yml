@@ -1,0 +1,39 @@
+name: Patch view-only viewer into member page
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append canvas viewer module to the script the member page loads
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('enhancements-v24.js').read_text()
+          module = src[src.index('/* TAMKIN_VIEW_ONLY_V25'):]
+          for name in ['enhancements-v22.js', 'enhancements-v23.js']:
+              p = Path(name)
+              s = p.read_text()
+              if 'TAMKIN_VIEW_ONLY_V25' not in s:
+                  p.write_text(s.rstrip() + '\n' + module)
+                  print('patched', name)
+          member = Path('src/member.js')
+          s = member.read_text()
+          s2 = re.sub(r'enhancements-v22\.js\?v=[^"\']+', 'enhancements-v22.js?v=20270101-viewonly', s)
+          member.write_text(s2)
+          print('member version bumped', s != s2)
+          tool = Path('tools/protect_documents.py')
+          t = tool.read_text().replace('["enhancements-v24.js"]', '["enhancements-v24.js", "enhancements-v23.js", "enhancements-v22.js"]')
+          tool.write_text(t)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add enhancements-v22.js enhancements-v23.js src/member.js tools/protect_documents.py
+          git diff --cached --quiet || git commit -m "Load canvas view-only viewer on member page (no selection/copy/right-click/print, clipboard scramble)"
+          git push
