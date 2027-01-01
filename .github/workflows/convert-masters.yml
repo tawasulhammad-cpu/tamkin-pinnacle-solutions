@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           git fetch --all --tags; git fetch origin 7c3e5cea0a445cee14342a14e4ef683e1b5d3cd3
           mkdir -p /tmp/src docs/masters
-          FILES="tamkin-declaration-of-neutrality-draft.docx tamkin-legal-claims-draft.docx tamkin-structural-operation-plan-draft.docx tamkin-risks-resolutions-draft.docx tamkin-supporting-details-draft.docx tamkin-operational-structure.xlsx tamkin-legalities.xlsx tamkin-neuron-map.xlsx"
+          FILES="tamkin-declaration-of-neutrality.docx tamkin-legal-claims-draft.docx tamkin-structural-operation-plan.docx tamkin-risks-resolutions-draft.docx tamkin-supporting-details-draft.docx tamkin-operational-structure.xlsx tamkin-legalities.xlsx tamkin-neuron-map.xlsx"
           for f in $FILES; do
             found="$(find . -name "$f" -not -path './.git/*' | head -1)"
             if [ -n "$found" ]; then cp "$found" "/tmp/src/$f"; echo "worktree $f $found"; continue; fi
@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           soffice --headless --norestore --convert-to pdf --outdir docs/masters /tmp/src/*.docx /tmp/src/*.xlsx
-          ls -lh docs/masters
+          mv docs/masters/tamkin-declaration-of-neutrality.pdf docs/masters/tamkin-declaration-of-neutrality-draft.pdf; mv docs/masters/tamkin-structural-operation-plan.pdf docs/masters/tamkin-structural-operation-plan-draft.pdf; ls -lh docs/masters
           test "$(ls docs/masters/*.pdf | wc -l)" -eq 8
       - name: Commit PDFs
         shell: bash
