@@ -57,7 +57,7 @@ function renderPages(doc,host,scale){
   if(pi===0){x.fillStyle=CREAM;x.font='italic 32px Georgia,serif';x.fillText(doc[0]+'  ·  Evaluator edition',M,300);}
   items.forEach(function(it){
    var yy=it.y;
-   if(it.bl.t==='h'){x.fillStyle=B;x.font='700 40px Georgia,serif';x.fillRect(M,yy-34,54,6);}
+   if(it.bl.t==='h'){x.fillStyle=B;x.font='700 40px Georgia,serif';x.fillRect(M,yy-54,54,6);}
    else x.font='34px Georgia,serif';
    x.fillStyle=it.bl.t==='h'?B:'#2b2118';
    it.lines.forEach(function(l,i){if(it.bl.t==='b'&&i===0){x.fillStyle=G;x.beginPath();x.arc(M+12,yy-11,8,0,7);x.fill();x.fillStyle='#2b2118';}x.fillText(l,M+(it.bl.t==='b'?44:0),yy+i*(it.bl.t==='h'?58:50));});
