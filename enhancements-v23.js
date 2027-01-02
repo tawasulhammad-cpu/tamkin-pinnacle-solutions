@@ -60,3 +60,25 @@ arts.forEach(function(a){var f=a.firstElementChild;if(f&&/^0[1-4]$/.test(f.textC
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 setTimeout(run,700);setTimeout(run,1800);
 })();
+
+/* Declaration viewer direct fix: manifest prefix, session retry, cached crisp zoom, one Declaration link */
+(function(){
+  if(window.__tamkinDeclarationFix)return;window.__tamkinDeclarationFix=true;
+  var origFetch=window.fetch.bind(window);var cache={};
+  var origST=window.setTimeout;window.setTimeout=function(fn,d){var a=[].slice.call(arguments,2);return origST.apply(window,[fn,d===4000?0:d].concat(a));};
+  window.fetch=function(input,init){
+    var url=typeof input==='string'?input:(input&&input.url)||'';
+    if(url.indexOf('/docs/pages/manifest.json')>-1){
+      if(cache.manifest)return Promise.resolve(new Response(JSON.stringify(cache.manifest),{status:200,headers:{'Content-Type':'application/json'}}));
+      return origFetch(input,init).then(function(r){if(r.ok)return r;return origFetch('/member/viewer-session',{credentials:'same-origin',headers:{'X-Tamkin-Viewer':'canvas-v25'}}).then(function(){return origFetch(input,init);});}).then(function(r){if(!r.ok)return r;return r.clone().json().then(function(m){Object.keys(m).forEach(function(k){if(m[k]&&m[k].prefix&&m[k].prefix.slice(-1)!=='/')m[k].prefix+='/';});cache.manifest=m;return new Response(JSON.stringify(m),{status:200,headers:{'Content-Type':'application/json'}});}).catch(function(){return r;});});
+    }
+    if(url.indexOf('/docs/pages/')>-1&&/page-\d+\.jpg/.test(url)){
+      var fixed=url.replace(/([^/])page-(\d+\.jpg)/,'$1/page-$2');
+      if(cache[fixed])return Promise.resolve(new Response(cache[fixed].slice(0),{status:200,headers:{'Content-Type':'image/jpeg'}}));
+      return origFetch(fixed,init).then(function(r){if(!r.ok)return r;return r.clone().arrayBuffer().then(function(buf){cache[fixed]=buf;return new Response(buf.slice(0),{status:200,headers:{'Content-Type':'image/jpeg'}});});});
+    }
+    return origFetch(input,init);
+  };
+  function dedupeDeclaration(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen){a.remove();}else{seen=true;}});}
+  dedupeDeclaration();setInterval(dedupeDeclaration,500);
+})();
