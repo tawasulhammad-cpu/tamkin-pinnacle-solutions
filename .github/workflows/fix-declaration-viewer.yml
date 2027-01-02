@@ -20,7 +20,7 @@ jobs:
               if not p.exists(): return
               s=p.read_text(); orig=s
               s=re.sub(r"info\.prefix\s*\+\s*['\"]-?/?page-['\"]", "info.prefix+'/page-'", s)
-              s=re.sub(r'return new Promise\(function\(res\)\{setTimeout\(res,\d+\);?\}\);','return null;',s)
+              s=s.replace('return new Promise(function(res){setTimeout(res,4000);});','return null;')
               s=re.sub(r'var info=m\[path\];if\(!info\)throw 0;', "var info=m[path]||m[path.replace('/docs/masters/','/docs/master/')]||m[path.replace('/docs/master/','/docs/masters/')];if(!info){var bn=path.split('/').pop();for(var k in m){if(k.split('/').pop()===bn){info=m[k];break;}}}if(!info)throw 0;", s)
               old2=".then(function(r){if(!r.ok)throw 0;return r.json();})"
               new2=".then(function(r){if(r.ok)return r.json();return fetch('/member/viewer-session',{credentials:'same-origin',headers:headers}).then(function(){return fetch('/docs/pages/manifest.json',{credentials:'same-origin',headers:headers});}).then(function(r2){if(!r2.ok)throw 0;return r2.json();});})"
