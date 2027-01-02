@@ -157,3 +157,9 @@ window.addEventListener('click',function(e){var a=e.target.closest?e.target.clos
 
 /* Declaration viewer v6: stop old viewer manifest prefetch while v4 is open */
 (function(){if(window.__tamkinDeclarationFix6)return;window.__tamkinDeclarationFix6=true;var prev=window.fetch.bind(window);window.fetch=function(input,init){var url=typeof input==='string'?input:(input&&input.url)||'';var ov=document.getElementById('tamkin-declaration-v4');if(url.indexOf('/docs/pages/manifest.json')>-1&&ov&&ov.style.display!=='none')return new Promise(function(){});return prev(input,init);};})();
+
+/* Declaration viewer v7: open on pointerdown before old click handler */
+(function(){if(window.__tamkinDeclarationFix7)return;window.__tamkinDeclarationFix7=true;
+window.addEventListener('pointerdown',function(e){var a=e.target.closest?e.target.closest('a[data-decl="1"]'):null;if(!a)return;e.preventDefault();var t=document.createElement('a');t.href='/docs/masters/tamkin-declaration-of-neutrality-draft.pdf';t.style.display='none';document.body.appendChild(t);t.click();t.remove();var old=document.getElementById('tamkin-v25');if(old)old.remove();},true);
+setInterval(function(){var ov=document.getElementById('tamkin-declaration-v4');var old=document.getElementById('tamkin-v25');if(ov&&ov.style.display!=='none'&&old)old.remove();},200);
+})();
