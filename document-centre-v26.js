@@ -83,10 +83,10 @@ function openDoc(doc){
  document.body.style.overflow='hidden';renderPages(doc,host,scale);
 }
 function build(){
- var sec=document.getElementById('documents');
- if(!sec){var hs=document.querySelectorAll('h1,h2,h3');for(var i=0;i<hs.length;i++){if(/document centre/i.test(hs[i].textContent)){sec=hs[i].closest('section')||hs[i].parentElement;break;}}}
- if(!sec||sec.querySelectorAll('[data-dc26-card]').length===25)return;
- sec.setAttribute('data-dc26','1');sec.innerHTML='';
+ if(document.querySelectorAll('[data-dc26-card]').length===25)return;var hs=document.querySelectorAll('h1,h2,h3'),head=null;for(var i=0;i<hs.length;i++){if(/^document centre$/i.test(hs[i].textContent.trim())){head=hs[i];break;}}if(!head)return;var sec=document.createElement('section');head.parentNode.insertBefore(sec,head);var sib=head;while(sib){var nxt=sib.nextElementSibling;if(/spreadsheet|download/i.test(sib.textContent)||sib===head)sib.style.display='none';sib=nxt;if(sib&&/^H2$/i.test(sib.tagName))break;}
+ 
+ 
+ sec.setAttribute('data-dc26','1');
  sec.style.cssText='background:linear-gradient(160deg,#3d0a14,'+B+' 55%,#2a060e);border:1px solid '+G+';border-radius:24px;padding:34px 22px;margin:26px auto;max-width:1180px;';
  sec.appendChild(el('div','color:'+G+';letter-spacing:.22em;font:700 13px Georgia,serif;text-transform:uppercase;','TAMKIN Pinnacle Solutions'));
  sec.appendChild(el('h2','color:#fff;font:700 38px Georgia,serif;margin:10px 0 8px;','Document Centre'));
