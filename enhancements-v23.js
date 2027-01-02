@@ -93,7 +93,7 @@ setTimeout(run,700);setTimeout(run,1800);
     return prevFetch(input,init);
   };
   function dedupe(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen)a.remove();else seen=true;});}
-  window.__tamkinOpenDeclaration=openViewer;dedupe();setInterval(dedupe,400);
+  try{window.__tamkinOpenDeclaration=openViewer;}catch(e){}dedupe();setInterval(dedupe,400);
 })();
 
 /* Declaration viewer direct fix: manifest prefix, session retry, cached crisp zoom, one Declaration link */
@@ -144,7 +144,7 @@ loadPage(1,slots[0]).then(function(){var next=2;function worker(){if(next>PAGES)
 }
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href*="declaration-of-neutrality"]'):null;if(!a)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();openViewer();},true);
 function dedupe(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen)a.remove();else seen=true;});}
-window.__tamkinOpenDeclaration=openViewer;dedupe();setInterval(dedupe,400);
+try{window.__tamkinOpenDeclaration=openViewer;}catch(e){}dedupe();setInterval(dedupe,400);
 })();
 
 /* Declaration viewer v5: route the one link to v4, bypass old PDF handler */
