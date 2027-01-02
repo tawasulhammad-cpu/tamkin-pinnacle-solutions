@@ -1,4 +1,4 @@
-/* TAMKIN_VIEW_ONLY_V25: canvas-only viewer, no text layer, copy scramble */
+(function(){if(window.__dc26)return;window.__dc26=1;var s=document.createElement('script');s.src='/document-centre-v26.js?v=26';document.head.appendChild(s);})();/* TAMKIN_VIEW_ONLY_V25: canvas-only viewer, no text layer, copy scramble */
 (function(){
   if(window.__tamkinViewOnlyV25)return; window.__tamkinViewOnlyV25=true;
   var style=document.createElement('style');
