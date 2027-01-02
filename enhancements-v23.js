@@ -61,6 +61,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(run,700);setTimeout(run,1800);
 })();
 
+/* Declaration viewer v3: parallel prefetch, timeouts, SW/cache bust, one link */
+(function(){
+  if(window.__tamkinDeclarationFix3)return;window.__tamkinDeclarationFix3=true;
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}
+  try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+  var prevFetch=window.fetch.bind(window);var pageCache={};var manifestCache=null;
+  function timed(p,ms,label){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(label+' timeout');},ms);})]);}
+  function fetchPage(url,init){
+    if(pageCache[url])return pageCache[url].then(function(buf){return new Response(buf.slice(0),{status:200,headers:{'Content-Type':'image/jpeg'}});});
+    var p=timed(prevFetch(url,init),30000,'page').then(function(r){if(!r.ok)throw 'page '+r.status+' '+url;return r.arrayBuffer();});
+    pageCache[url]=p;return p.then(function(buf){return new Response(buf.slice(0),{status:200,headers:{'Content-Type':'image/jpeg'}});});
+  }
+  function prefetch(m){
+    var info=m['/docs/masters/tamkin-declaration-of-neutrality-draft.pdf'];if(!info)return;
+    var prefix=info.prefix.replace(/\/$/,'');var n=1;
+    function worker(){if(n>info.pages)return Promise.resolve();var i=n++;var url=prefix+'/page-'+String(i).padStart(3,'0')+'.jpg';return fetchPage(url,{credentials:'same-origin',headers:{'X-Tamkin-Viewer':'canvas-v25'}}).catch(function(){}).then(worker);}
+    for(var k=0;k<6;k++)worker();
+  }
+  window.fetch=function(input,init){
+    var url=typeof input==='string'?input:(input&&input.url)||'';
+    if(url.indexOf('/member/viewer-session')>-1)return timed(prevFetch(input,init),15000,'session');
+    if(url.indexOf('/docs/pages/manifest.json')>-1){
+      if(manifestCache)return Promise.resolve(new Response(JSON.stringify(manifestCache),{status:200,headers:{'Content-Type':'application/json'}}));
+      return timed(prevFetch(input,init),15000,'manifest').then(function(r){if(!r.ok)throw 'manifest '+r.status;return r.clone().json();}).then(function(m){Object.keys(m).forEach(function(k){if(m[k]&&m[k].prefix&&m[k].prefix.slice(-1)!=='/')m[k].prefix+='/';});manifestCache=m;prefetch(m);return new Response(JSON.stringify(m),{status:200,headers:{'Content-Type':'application/json'}});});
+    }
+    if(url.indexOf('/docs/pages/')>-1&&/page-\d+\.jpg/.test(url)){
+      var fixed=url.replace(/([^/])page-(\d+\.jpg)/,'$1/page-$2');
+      return fetchPage(fixed,init);
+    }
+    return prevFetch(input,init);
+  };
+  function dedupe(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen)a.remove();else seen=true;});}
+  dedupe();setInterval(dedupe,400);
+})();
+
 /* Declaration viewer direct fix: manifest prefix, session retry, cached crisp zoom, one Declaration link */
 (function(){
   if(window.__tamkinDeclarationFix)return;window.__tamkinDeclarationFix=true;
