@@ -117,3 +117,32 @@ setTimeout(run,700);setTimeout(run,1800);
   function dedupeDeclaration(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen){a.remove();}else{seen=true;}});}
   dedupeDeclaration();setInterval(dedupeDeclaration,500);
 })();
+
+/* Declaration viewer v4: first page immediately, lazy pages, crisp zoom, one link */
+(function(){
+if(window.__tamkinDeclarationFix4)return;window.__tamkinDeclarationFix4=true;
+try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}
+try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
+var PREFIX='/docs/pages/masters/tamkin-declaration-of-neutrality-draft';var PAGES=73;var zoom=1;var overlay=null;var pageBox=null;var statusEl=null;
+function xhr(url,type){return new Promise(function(resolve,reject){var x=new XMLHttpRequest();x.open('GET',url,true);x.withCredentials=true;x.timeout=25000;if(type)x.responseType=type;x.setRequestHeader('X-Tamkin-Viewer','canvas-v25');x.onload=function(){if(x.status>=200&&x.status<300)resolve(x.response);else reject(new Error(url+' '+x.status));};x.onerror=function(){reject(new Error(url+' network'));};x.ontimeout=function(){reject(new Error(url+' timeout'));};x.send();});}
+function session(){return xhr('/member/viewer-session','text');}
+function applyZoom(){if(!pageBox)return;var w=Math.round(Math.min(1100,window.innerWidth-32)*zoom);pageBox.querySelectorAll('canvas').forEach(function(c){c.style.width=w+'px';c.style.maxWidth='none';c.style.height='auto';});if(statusEl)statusEl.textContent='Declaration of Neutrality (view only) '+Math.round(zoom*100)+'%';}
+function loadPage(n,slot,retry){var url=PREFIX+'/page-'+String(n).padStart(3,'0')+'.jpg';return xhr(url,'blob').then(function(blob){return new Promise(function(resolve,reject){var img=new Image();var obj=URL.createObjectURL(blob);img.onload=function(){var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.style.cssText='display:block;margin:0 auto 16px;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.45)';c.setAttribute('aria-label','Declaration page '+n);slot.replaceWith(c);URL.revokeObjectURL(obj);applyZoom();resolve();};img.onerror=function(){URL.revokeObjectURL(obj);reject(new Error('decode page '+n));};img.src=obj;});}).catch(function(err){if(!retry)return session().then(function(){return loadPage(n,slot,true);});slot.textContent='Page '+n+' could not be loaded ('+err.message+')';});}
+function openViewer(){
+if(overlay){overlay.style.display='flex';return;}
+overlay=document.createElement('div');overlay.id='tamkin-declaration-v4';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Declaration of Neutrality view only');
+overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(20,16,24,.96);display:flex;flex-direction:column';
+var bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f3eef2;color:#241423;font:600 15px system-ui,sans-serif';
+statusEl=document.createElement('span');statusEl.style.flex='1';statusEl.textContent='Declaration of Neutrality (view only)';
+function btn(label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',label==='+'?'Zoom in':label==='-'?'Zoom out':'Close');b.style.cssText='min-width:42px;height:38px;border:0;border-radius:8px;background:#6d0f2d;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0 14px';b.addEventListener('click',fn);return b;}
+bar.appendChild(statusEl);bar.appendChild(btn('-',function(){zoom=Math.max(.5,zoom-.25);applyZoom();}));bar.appendChild(btn('+',function(){zoom=Math.min(3,zoom+.25);applyZoom();}));bar.appendChild(btn('Close',function(){overlay.style.display='none';}));
+pageBox=document.createElement('div');pageBox.style.cssText='flex:1;overflow:auto;padding:18px 12px;text-align:center;color:#fff;font:500 15px system-ui,sans-serif';pageBox.textContent='Loading Declaration page 1...';
+overlay.appendChild(bar);overlay.appendChild(pageBox);document.body.appendChild(overlay);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay)overlay.style.display='none';});
+session().then(function(){pageBox.textContent='';var slots=[];for(var i=1;i<=PAGES;i++){var s=document.createElement('div');s.textContent='Loading page '+i+'...';s.style.cssText='min-height:240px;margin:0 auto 16px;color:#ddd';pageBox.appendChild(s);slots.push(s);}
+loadPage(1,slots[0]).then(function(){var next=2;function worker(){if(next>PAGES)return;var n=next++;loadPage(n,slots[n-1]).then(worker,worker);}worker();worker();});
+}).catch(function(err){pageBox.textContent='Declaration could not be loaded ('+err.message+')';});
+}
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href*="declaration-of-neutrality"]'):null;if(!a)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();openViewer();},true);
+function dedupe(){var seen=false;document.querySelectorAll('a[href*="declaration-of-neutrality"]').forEach(function(a){if(seen)a.remove();else seen=true;});}
+dedupe();setInterval(dedupe,400);
+})();
