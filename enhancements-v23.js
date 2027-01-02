@@ -123,7 +123,7 @@ setTimeout(run,700);setTimeout(run,1800);
 if(window.__tamkinDeclarationFix4)return;window.__tamkinDeclarationFix4=true;
 try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}
 try{if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}
-var PREFIX='/docs/pages/masters/tamkin-declaration-of-neutrality-draft';var PAGES=73;var zoom=1;var overlay=null;var pageBox=null;var statusEl=null;
+var PREFIX='/docs/pages/masters/tamkin-declaration-of-neutrality-draft';var PAGES=29;var zoom=1;var overlay=null;var pageBox=null;var statusEl=null;
 function xhr(url,type){return new Promise(function(resolve,reject){var x=new XMLHttpRequest();x.open('GET',url,true);x.withCredentials=true;x.timeout=25000;if(type)x.responseType=type;x.setRequestHeader('X-Tamkin-Viewer','canvas-v25');x.onload=function(){if(x.status>=200&&x.status<300)resolve(x.response);else reject(new Error(url+' '+x.status));};x.onerror=function(){reject(new Error(url+' network'));};x.ontimeout=function(){reject(new Error(url+' timeout'));};x.send();});}
 function session(){return xhr('/member/viewer-session','text');}
 function applyZoom(){if(!pageBox)return;var w=Math.round(Math.min(1100,window.innerWidth-32)*zoom);pageBox.querySelectorAll('canvas').forEach(function(c){c.style.width=w+'px';c.style.maxWidth='none';c.style.height='auto';});if(statusEl)statusEl.textContent='Declaration of Neutrality (view only) '+Math.round(zoom*100)+'%';}
